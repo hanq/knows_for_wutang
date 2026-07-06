@@ -22,7 +22,6 @@
 | GitHub Actions | 云端 | `.github/workflows/*.yml` | 生态丰富、marketplace |
 | GitLab CI | 自托管/云端 | `.gitlab-ci.yml` | 与 GitLab 深度集成 |
 | Jenkins | 自托管 | Jenkinsfile / UI | 灵活但维护重 |
-| Azure DevOps | 云端 | YAML / Classic | 微软生态 |
 
 ## GitHub Actions 示例
 

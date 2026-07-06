@@ -1,0 +1,6369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>知识体系全览</title>
+<style>/*
+  doc-devops 知识体系全览 — Print CSS
+*/
+@page { size: A4; margin: 2.2cm 2.5cm; }
+@page :first { margin-top: 0; }
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 11pt;
+  line-height: 1.75;
+  color: #1e1e1e;
+  counter-reset: h1-counter;
+}
+
+/* ===== Cover ===== */
+.cover-page {
+  page: cover;
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: center; height: 95vh; text-align: center;
+}
+.cover-page h1 { font-size: 36pt; border: none; color: #1a365d; margin: 0 0 15px; }
+.cover-page .subtitle { font-size: 16pt; color: #4a5568; margin: 0 0 8px; }
+.cover-page .meta { font-size: 10pt; color: #a0aec0; }
+
+/* ===== Section title ===== */
+.section-title {
+  page-break-before: always;
+  page-break-after: always;
+  display: flex; justify-content: center; align-items: center;
+  height: 80vh; font-size: 28pt; color: #2b6cb0; text-align: center; font-weight: bold;
+}
+
+/* ===== Headings ===== */
+h1 { font-size: 20pt; color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 6px; margin-top: 1.6em; page-break-after: avoid; }
+h2 { font-size: 16pt; color: #2c5282; margin-top: 1.3em; page-break-after: avoid; }
+h3 { font-size: 13pt; color: #2d3748; margin-top: 1.1em; page-break-after: avoid; }
+h4 { font-size: 11.5pt; color: #4a5568; }
+
+/* ===== Code ===== */
+code { font-family: "Cascadia Code", "Fira Code", "Consolas", monospace; font-size: 9.5pt; background: #edf2f7; padding: 1px 5px; border-radius: 3px; word-break: break-word; }
+pre { background: #f7fafc; padding: 14px 18px; border-radius: 6px; border-left: 4px solid #2b6cb0; font-size: 9pt; line-height: 1.45; overflow-x: auto; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+
+/* ===== Tables ===== */
+table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: 10pt; page-break-inside: avoid; }
+th, td { border: 1px solid #cbd5e0; padding: 6px 10px; text-align: left; }
+th { background: #2b6cb0; color: white; font-weight: 600; }
+tr:nth-child(even) { background: #f7fafc; }
+
+/* ===== Blockquote ===== */
+blockquote { border-left: 4px solid #2b6cb0; margin: 1em 0; padding: 0.6em 1em; background: #ebf8ff; color: #2d3748; page-break-inside: avoid; }
+
+/* ===== Lists ===== */
+ul, ol { padding-left: 1.8em; }
+li { margin: 0.25em 0; }
+
+/* ===== Misc ===== */
+hr { border: none; border-top: 1px solid #e2e8f0; margin: 1.8em 0; }
+img { max-width: 100%; }
+strong { color: #1a365d; }
+
+/* ===== TOC ===== */
+.toc a { color: #2b6cb0; text-decoration: none; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc li { margin: 0.4em 0; }
+
+@media print {
+  .no-print { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="cover-page">
+<h1>知识体系全览</h1>
+<p class="subtitle">DevOps · Go · .NET Core · Vue · React</p>
+<p class="meta">doc-devops · 生成日期：2026-07-06</p>
+</div>
+<div class="section-title">Part 1: DevOps 基础设施</div>
+<h1>Linux / Shell 基础</h1>
+<h2>为什么要学 Linux</h2>
+<blockquote>
+<p>DevOps 工程师日常工作几乎都在 Linux 环境下完成——服务器、容器、CI runner、云主机。</p>
+</blockquote>
+<h2>核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件系统层级</td>
+<td><code>/</code>, <code>/etc</code>, <code>/var</code>, <code>/home</code>, <code>/tmp</code> 各自用途</td>
+</tr>
+<tr>
+<td>权限模型</td>
+<td><code>rwx</code> / <code>chmod</code> / <code>chown</code> / umask</td>
+</tr>
+<tr>
+<td>进程管理</td>
+<td>PID、前台/后台、<code>systemd</code>、<code>kill</code></td>
+</tr>
+<tr>
+<td>标准流</td>
+<td>stdin / stdout / stderr、管道 <code>|</code>、重定向 <code>&gt;</code> <code>&lt;</code></td>
+</tr>
+<tr>
+<td>Shell 类型</td>
+<td>bash / zsh / PowerShell（跨平台）</td>
+</tr>
+</tbody>
+</table>
+<h2>常用命令分类</h2>
+<h3>文件操作</h3>
+<pre class="codehilite"><code>ls -la           # 列出文件（含隐藏文件）
+cd, pwd          # 切换目录、当前路径
+cp, mv, rm       # 复制、移动、删除
+find /path -name &quot;*.log&quot;   # 查找文件
+grep -r &quot;pattern&quot; .        # 递归搜索文本
+</code></pre>
+
+<h3>文本处理</h3>
+<pre class="codehilite"><code>cat, less, head, tail -f    # 查看文件
+awk '{print $1}'             # 列提取
+sed 's/old/new/g'            # 替换
+wc -l                        # 行数统计
+</code></pre>
+
+<h3>系统排查</h3>
+<pre class="codehilite"><code>top / htop              # 进程与资源
+df -h / du -sh *        # 磁盘
+free -h                 # 内存
+netstat -tlnp / ss -tlnp  # 端口监听
+journalctl -u nginx     # 查看服务日志
+</code></pre>
+
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>Git 版本控制</h1>
+<h2>为什么 Git 是 DevOps 基石</h2>
+<blockquote>
+<p>Git 是 CI/CD 的"原材料"来源，每个提交驱动一次自动化流程。
+基础设施即代码（IaC）、配置管理都依赖 Git 来追踪变更。</p>
+</blockquote>
+<h2>核心对象模型</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blob</strong></td>
+<td>文件内容</td>
+</tr>
+<tr>
+<td><strong>Tree</strong></td>
+<td>目录结构（文件名→Blob 映射）</td>
+</tr>
+<tr>
+<td><strong>Commit</strong></td>
+<td>快照（指向 Tree + 父 Commit + 元信息）</td>
+</tr>
+<tr>
+<td><strong>Ref</strong></td>
+<td>引用（branch、tag、HEAD）</td>
+</tr>
+</tbody>
+</table>
+<p>这三个对象让 Git 实现内容寻址（content-addressable）存储。</p>
+<h2>常用工作流</h2>
+<h3>基本操作</h3>
+<pre class="codehilite"><code class="language-bash">git init                    # 初始化仓库
+git add &lt;file&gt;              # 暂存
+git commit -m &quot;msg&quot;         # 提交
+git log --oneline --graph   # 查看历史
+git diff                    # 查看差异
+</code></pre>
+
+<h3>分支与合并</h3>
+<pre class="codehilite"><code class="language-bash">git branch &lt;name&gt;           # 创建分支
+git checkout &lt;name&gt;         # 切换分支
+git merge &lt;branch&gt;          # 合并
+git rebase &lt;branch&gt;         # 变基（历史整理）
+</code></pre>
+
+<h3>远程协作</h3>
+<pre class="codehilite"><code class="language-bash">git clone &lt;url&gt;
+git push / git pull
+git fetch origin
+git remote -v
+</code></pre>
+
+<h2>Git 工作流对比</h2>
+<table>
+<thead>
+<tr>
+<th>工作流</th>
+<th>适用场景</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Flow</td>
+<td>持续部署</td>
+<td>master + feature branch，简洁</td>
+</tr>
+<tr>
+<td>Git Flow</td>
+<td>版本发布</td>
+<td>develop + release/hotfix 分支</td>
+</tr>
+<tr>
+<td>Trunk-based</td>
+<td>CI/CD 成熟团队</td>
+<td>短命分支、频繁合入主干</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>Docker 容器化</h1>
+<h2>为什么容器化是 DevOps 标配</h2>
+<blockquote>
+<p><strong>"在我机器上是好的"→ 消除环境差异。</strong>
+一次构建，到处运行。CI/CD、微服务、Kubernetes 都离不开容器。</p>
+</blockquote>
+<h2>核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>类比</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Image</strong></td>
+<td>类/模板</td>
+<td>只读的打包文件系统</td>
+</tr>
+<tr>
+<td><strong>Container</strong></td>
+<td>实例</td>
+<td>Image 的运行态（可读写层）</td>
+</tr>
+<tr>
+<td><strong>Dockerfile</strong></td>
+<td>配方</td>
+<td>定义如何构建 Image</td>
+</tr>
+<tr>
+<td><strong>Registry</strong></td>
+<td>代码仓库</td>
+<td>存储和分发 Image（Docker Hub / Harbor）</td>
+</tr>
+<tr>
+<td><strong>Layer</strong></td>
+<td>增量</td>
+<td>每个指令生成一层，缓存复用</td>
+</tr>
+</tbody>
+</table>
+<h2>常用命令</h2>
+<h3>生命周期</h3>
+<pre class="codehilite"><code class="language-bash">docker pull nginx            # 拉取镜像
+docker run -d -p 8080:80 nginx   # 运行容器
+docker ps -a                 # 查看容器状态
+docker stop &lt;id&gt; / docker rm &lt;id&gt;
+docker exec -it &lt;id&gt; bash    # 进入容器
+</code></pre>
+
+<h3>镜像管理</h3>
+<pre class="codehilite"><code class="language-bash">docker build -t myapp:latest .
+docker images
+docker tag myapp myrepo/myapp:v1
+docker push myrepo/myapp:v1
+</code></pre>
+
+<h3>排障</h3>
+<pre class="codehilite"><code class="language-bash">docker logs &lt;id&gt;             # 查看日志
+docker inspect &lt;id&gt;          # 查看详情
+docker stats                 # 实时资源
+</code></pre>
+
+<h2>Dockerfile 最佳实践</h2>
+<ul>
+<li>使用官方基础镜像 + 锁定 Tag（不用 <code>latest</code>）</li>
+<li>合并 RUN 指令减少层数</li>
+<li>多阶段构建（multi-stage build）减小体积</li>
+<li><code>.dockerignore</code> 避免构建上下文臃肿</li>
+</ul>
+<h3>示例</h3>
+<pre class="codehilite"><code class="language-dockerfile">FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+EXPOSE 80
+</code></pre>
+
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>CI/CD 持续集成与持续部署</h1>
+<h2>核心理念</h2>
+<blockquote>
+<p><strong>CI</strong>：频繁地把代码变更合并到主干，每次合并自动构建+测试。
+<strong>CD</strong>：通过 CI 验证的变更自动部署到目标环境。</p>
+</blockquote>
+<h2>关键术语</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pipeline</td>
+<td>从代码提交→构建→测试→部署的自动化流水</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td>流水线中的阶段（Build → Test → Deploy）</td>
+</tr>
+<tr>
+<td>Job / Step</td>
+<td>阶段内的具体任务</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>构建产物（jar、docker image、dist 包）</td>
+</tr>
+<tr>
+<td>Runner / Agent</td>
+<td>执行 CI 任务的节点</td>
+</tr>
+</tbody>
+</table>
+<h2>常见平台对比</h2>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>托管</th>
+<th>配置方式</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Actions</td>
+<td>云端</td>
+<td><code>.github/workflows/*.yml</code></td>
+<td>生态丰富、marketplace</td>
+</tr>
+<tr>
+<td>GitLab CI</td>
+<td>自托管/云端</td>
+<td><code>.gitlab-ci.yml</code></td>
+<td>与 GitLab 深度集成</td>
+</tr>
+<tr>
+<td>Jenkins</td>
+<td>自托管</td>
+<td>Jenkinsfile / UI</td>
+<td>灵活但维护重</td>
+</tr>
+</tbody>
+</table>
+<h2>GitHub Actions 示例</h2>
+<pre class="codehilite"><code class="language-yaml">name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test
+</code></pre>
+
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>Kubernetes 容器编排</h1>
+<h2>为什么需要 K8s</h2>
+<blockquote>
+<p>单机 Docker 管理几个容器还行，上了几十上百个容器时，需要：
+- 自动调度（放在哪台机器）
+- 服务发现（容器 IP 频繁变化）
+- 自愈（挂了自动重启）
+- 滚动更新（不停机升级）
+- 扩缩容（根据负载增减副本）</p>
+</blockquote>
+<h2>核心资源模型</h2>
+<pre class="codehilite"><code>┌─────────────────────────────────────────┐
+│  Cluster (集群)                         │
+│  ┌────────────────────────────────┐    │
+│  │  Node (工作节点 = 一台机器)    │    │
+│  │  ┌──────────┐ ┌──────────┐   │    │
+│  │  │  Pod     │ │  Pod     │   │    │
+│  │  │ ┌──────┐│ │ ┌──────┐│   │    │
+│  │  │ │ctn 1 ││ │ │ctn 1 ││   │    │
+│  │  │ │ctn 2 ││ │ │      ││   │    │
+│  │  │ └──────┘│ │ └──────┘│   │    │
+│  │  └──────────┘ └──────────┘   │    │
+│  └────────────────────────────────┘    │
+└─────────────────────────────────────────┘
+</code></pre>
+
+<h2>关键资源</h2>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>API 版本</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pod</strong></td>
+<td>v1</td>
+<td>最小可部署单元（一个或多个容器）</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>apps/v1</td>
+<td>声明式管理 Pod 副本 + 滚动更新</td>
+</tr>
+<tr>
+<td><strong>Service</strong></td>
+<td>v1</td>
+<td>稳定的网络端点（ClusterIP/NodePort/LB）</td>
+</tr>
+<tr>
+<td><strong>ConfigMap / Secret</strong></td>
+<td>v1</td>
+<td>配置注入</td>
+</tr>
+<tr>
+<td><strong>Ingress</strong></td>
+<td>networking.k8s.io/v1</td>
+<td>HTTP 路由（7层负载均衡）</td>
+</tr>
+<tr>
+<td><strong>Namespace</strong></td>
+<td>v1</td>
+<td>逻辑隔离</td>
+</tr>
+</tbody>
+</table>
+<h2>常用命令</h2>
+<pre class="codehilite"><code class="language-bash">kubectl get pods -n &lt;ns&gt;          # 查看 Pod
+kubectl logs -f &lt;pod&gt;             # 查看日志
+kubectl describe pod &lt;pod&gt;        # 查看详情
+kubectl apply -f deployment.yaml  # 声明式部署
+kubectl port-forward &lt;pod&gt; 8080:80   # 端口转发调试
+</code></pre>
+
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>基础设施即代码 (IaC)</h1>
+<h2>什么是 IaC</h2>
+<blockquote>
+<p>用代码（而非手动点击控制台）来管理和配置基础设施。
+版本控制、代码审查、自动化——把运维按软件开发的方式来做。</p>
+</blockquote>
+<h2>两种模式</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>工具</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>声明式</strong></td>
+<td>Terraform / ARM / CloudFormation</td>
+<td>描述"要什么"，工具决定怎么做</td>
+</tr>
+<tr>
+<td><strong>命令式</strong></td>
+<td>Ansible / Pulumi (部分) / Shell</td>
+<td>描述"怎么做"，一步步执行</td>
+</tr>
+</tbody>
+</table>
+<h2>常见 IaC 工具</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Terraform</strong></td>
+<td>声明式</td>
+<td>管理云资源（VM、网络、DB）</td>
+</tr>
+<tr>
+<td><strong>Ansible</strong></td>
+<td>命令式（幂等）</td>
+<td>配置管理、应用部署</td>
+</tr>
+<tr>
+<td><strong>Pulumi</strong></td>
+<td>声明式</td>
+<td>用通用编程语言定义云资源</td>
+</tr>
+<tr>
+<td><strong>CloudFormation</strong></td>
+<td>声明式</td>
+<td>AWS 原生 IaC</td>
+</tr>
+</tbody>
+</table>
+<h2>Terraform 工作流</h2>
+<pre class="codehilite"><code>写 .tf 文件 → terraform init → terraform plan → terraform apply
+</code></pre>
+
+<pre class="codehilite"><code class="language-hcl">resource &quot;aws_instance&quot; &quot;web&quot; {
+  ami           = &quot;ami-0c55b159cbfafe1f0&quot;
+  instance_type = &quot;t2.micro&quot;
+
+  tags = {
+    Name = &quot;web-server&quot;
+  }
+}
+</code></pre>
+
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>云平台基础</h1>
+<h2>核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IaaS</td>
+<td>基础设施即服务（VM、网络、存储）</td>
+</tr>
+<tr>
+<td>PaaS</td>
+<td>平台即服务（数据库、应用托管）</td>
+</tr>
+<tr>
+<td>SaaS</td>
+<td>软件即服务（最终用户产品）</td>
+</tr>
+<tr>
+<td>Region / AZ</td>
+<td>区域 / 可用区（容灾和延迟）</td>
+</tr>
+<tr>
+<td>VPC</td>
+<td>虚拟私有网络（网络隔离）</td>
+</tr>
+<tr>
+<td>IAM</td>
+<td>身份与访问管理（权限控制）</td>
+</tr>
+</tbody>
+</table>
+<h2>主流云厂商对比</h2>
+<p>| 服务类型 | AWS | GCP |
+|----------|-----|-------|-----|
+| 计算 | EC2 | Compute Engine |
+| 容器 | ECS/EKS | GKE |
+| 数据库 | RDS | Cloud SQL |
+| 对象存储 | S3 | Cloud Storage |
+| Serverless | Lambda | Cloud Functions |</p>
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>监控与可观测性 (Observability)</h1>
+<h2>三大支柱</h2>
+<table>
+<thead>
+<tr>
+<th>支柱</th>
+<th>定义</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metrics</strong></td>
+<td>聚合数值（CPU、QPS、延迟 p99）</td>
+<td>Prometheus</td>
+</tr>
+<tr>
+<td><strong>Logging</strong></td>
+<td>离散事件记录</td>
+<td>ELK / Loki / Vector</td>
+</tr>
+<tr>
+<td><strong>Tracing</strong></td>
+<td>请求在分布式系统中的完整路径</td>
+<td>Jaeger / OpenTelemetry</td>
+</tr>
+</tbody>
+</table>
+<h2>Prometheus 核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metric</td>
+<td>指标名称 + 标签（如 <code>http_requests_total{method="GET"}</code>）</td>
+</tr>
+<tr>
+<td>Pull 模型</td>
+<td>Prometheus 主动抓取目标 <code>/metrics</code> 端点</td>
+</tr>
+<tr>
+<td>AlertManager</td>
+<td>根据规则触发告警（邮件、钉钉、PagerDuty）</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>可视化面板，支持 PromQL 查询</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>网络基础</h1>
+<h2>DevOps 必备网络概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS</td>
+<td>域名→IP 解析</td>
+</tr>
+<tr>
+<td>TCP/UDP</td>
+<td>面向连接 vs 无连接传输</td>
+</tr>
+<tr>
+<td>HTTP/HTTPS</td>
+<td>应用层协议，REST API 基础</td>
+</tr>
+<tr>
+<td>TLS</td>
+<td>传输层加密，证书链</td>
+</tr>
+<tr>
+<td>Load Balancer</td>
+<td>反向代理流量分发（Nginx / ALB / NLB）</td>
+</tr>
+<tr>
+<td>CIDR</td>
+<td>IP 段表示法（10.0.0.0/16）</td>
+</tr>
+</tbody>
+</table>
+<h2>DNS 解析过程</h2>
+<pre class="codehilite"><code>浏览器 → 本地缓存 → 递归解析器 → 根DNS → TLD → 权威DNS
+</code></pre>
+
+<h2>HTTP 状态码速查</h2>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>含义</th>
+<th>常见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2xx</td>
+<td>成功</td>
+<td>200 OK, 201 Created</td>
+</tr>
+<tr>
+<td>3xx</td>
+<td>重定向</td>
+<td>301/302, 304 Not Modified</td>
+</tr>
+<tr>
+<td>4xx</td>
+<td>客户端错误</td>
+<td>400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found</td>
+</tr>
+<tr>
+<td>5xx</td>
+<td>服务器错误</td>
+<td>500 Internal, 502 Bad Gateway, 503 Service Unavailable</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>DevSecOps 安全</h1>
+<h2>安全左移 (Shift Left)</h2>
+<blockquote>
+<p>把安全性验证从上线前移到开发的每个阶段——设计、编码、构建、测试。</p>
+</blockquote>
+<h2>关键实践</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>实践</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码</td>
+<td>静态扫描 (SAST)</td>
+<td>SonarQube, Semgrep</td>
+</tr>
+<tr>
+<td>依赖</td>
+<td>开源组件扫描 (SCA)</td>
+<td>Snyk, Trivy, Dependabot</td>
+</tr>
+<tr>
+<td>镜像</td>
+<td>镜像脆弱性扫描</td>
+<td>Trivy, Clair</td>
+</tr>
+<tr>
+<td>运行时</td>
+<td>动态安全测试 (DAST)</td>
+<td>OWASP ZAP, Burp</td>
+</tr>
+<tr>
+<td>密钥</td>
+<td>密钥管理</td>
+<td>HashiCorp Vault, AWS Secrets Manager</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p><div class="section-title">Part 2: 后端开发语言</div>
+<h1>Go 基础</h1>
+<h2>为什么需要掌握 Go</h2>
+<blockquote>
+<p>Go 是云原生时代的系统编程语言，Docker、Kubernetes、etcd 等核心基础设施都用它构建。并发模型简洁、编译速度快、部署方便，是 DevOps 和微服务开发的利器。</p>
+</blockquote>
+<h2>核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Goroutine</strong></td>
+<td>轻量级线程，由 Go 运行时调度，栈初始仅几 KB</td>
+</tr>
+<tr>
+<td><strong>Channel</strong></td>
+<td>通信原语，goroutine 间通过 channel 传递数据（"Do not communicate by sharing memory"）</td>
+</tr>
+<tr>
+<td><strong>Interface</strong></td>
+<td>隐式接口，只要类型实现了全部方法就自动满足接口</td>
+</tr>
+<tr>
+<td><strong>反射</strong></td>
+<td><code>reflect</code> 包，运行时检查类型和值</td>
+</tr>
+<tr>
+<td><strong>GC</strong></td>
+<td>非分代并发 GC，三色标记清除 + 写屏障，低延迟</td>
+</tr>
+</tbody>
+</table>
+<h2>Goroutine</h2>
+<p>Go 的并发单元，由 Go 运行时（而非 OS）调度，<code>go</code> 关键字直接启动：</p>
+<pre class="codehilite"><code class="language-go">func main() {
+    go sayHello()        // 启动 goroutine，不会阻塞
+    time.Sleep(time.Second)
+}
+
+func sayHello() {
+    fmt.Println(&quot;Hello from goroutine&quot;)
+}
+</code></pre>
+
+<h3>GPM 调度模型</h3>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G</strong></td>
+<td>Goroutine，存放栈、上下文等</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Processor，逻辑处理器（默认 = CPU 核数）</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>Machine，OS 线程</td>
+</tr>
+<tr>
+<td>调度</td>
+<td>P 从队列取 G 放到 M 上执行；阻塞时 M 挂起，P 找新 M 继续</td>
+</tr>
+</tbody>
+</table>
+<h3>非阻塞与抢占</h3>
+<p>Go 1.14+ 支持基于信号的异步抢占，避免长时间计算堵塞其他 goroutine。</p>
+<h2>Channel</h2>
+<p>channel 是 goroutine 间的通信管道，有缓冲和无缓冲两种：</p>
+<pre class="codehilite"><code class="language-go">ch := make(chan int)       // 无缓冲：发送阻塞直到接收方就绪
+bufCh := make(chan int, 5) // 有缓冲：缓冲满才阻塞
+
+// 发送
+ch &lt;- 42
+
+// 接收
+val := &lt;-ch
+
+// 关闭
+close(ch)
+
+// 遍历
+for v := range ch {
+    fmt.Println(v)
+}
+</code></pre>
+
+<h3>典型模式</h3>
+<p><strong>生产者-消费者：</strong></p>
+<pre class="codehilite"><code class="language-go">func producer(ch chan&lt;- int) {
+    for i := 0; i &lt; 10; i++ {
+        ch &lt;- i
+    }
+    close(ch)
+}
+
+func consumer(ch &lt;-chan int) {
+    for v := range ch {
+        fmt.Println(&quot;消费:&quot;, v)
+    }
+}
+</code></pre>
+
+<p><strong>select 多路复用：</strong></p>
+<pre class="codehilite"><code class="language-go">select {
+case v := &lt;-ch1:
+    fmt.Println(v)
+case &lt;-time.After(1 * time.Second):
+    fmt.Println(&quot;超时&quot;)
+default:
+    // 非阻塞
+}
+</code></pre>
+
+<h2>Interface</h2>
+<p>Go 的接口是隐式的，类型只需实现接口的全部方法即满足接口：</p>
+<pre class="codehilite"><code class="language-go">type Reader interface {
+    Read(p []byte) (n int, err error)
+}
+
+// os.File 自动满足 Reader，不需要声明 implements
+var r Reader = os.Stdin
+</code></pre>
+
+<h3>空接口 <code>interface{}</code></h3>
+<p>任何类型都满足空接口，泛型出现前用它做泛型容器。Go 1.18+ 建议用泛型替代：</p>
+<pre class="codehilite"><code class="language-go">func PrintAny(v interface{}) {  // 等价于 any
+    fmt.Println(v)
+}
+</code></pre>
+
+<h3>接口值结构</h3>
+<p>接口值内部是一对 <code>(type, value)</code> 指针，所以接口比较时类型和值必须都相等。<code>nil</code> 接口 vs 值为 nil 的非空接口要注意：</p>
+<pre class="codehilite"><code class="language-go">var r io.Reader = (*os.File)(nil)
+r == nil // false，因为接口的 type 字段不为 nil
+</code></pre>
+
+<h2>反射</h2>
+<p><code>reflect</code> 包提供运行时类型检视：</p>
+<pre class="codehilite"><code class="language-go">var x float64 = 3.14
+v := reflect.ValueOf(x)
+t := reflect.TypeOf(x)
+
+fmt.Println(t.Name())       // float64
+fmt.Println(v.Kind())       // reflect.Float64
+fmt.Println(v.Float())      // 3.14
+
+// 修改值（必须传指针）
+v = reflect.ValueOf(&amp;x).Elem()
+v.SetFloat(2.71)
+</code></pre>
+
+<blockquote>
+<p>反射性能差，且编译时不检查类型错误，尽量在框架/序列化层使用，业务代码少用。</p>
+</blockquote>
+<h2>GC — 垃圾回收</h2>
+<p>Go 的 GC 是非分代、并发、三色标记清除：</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>三色标记</strong></td>
+<td>白（未扫描）→ 灰（待扫描）→ 黑（已扫描）</td>
+</tr>
+<tr>
+<td><strong>并发</strong></td>
+<td>标记阶段与应用 goroutine 并行执行</td>
+</tr>
+<tr>
+<td><strong>写屏障</strong></td>
+<td>插入写屏障（混合屏障），保证并发标记正确性</td>
+</tr>
+<tr>
+<td><strong>非分代</strong></td>
+<td>新一代对象不分离，简化实现</td>
+</tr>
+<tr>
+<td><strong>触发</strong></td>
+<td>堆内存增长到一定比例时触发，也可手动 <code>runtime.GC()</code></td>
+</tr>
+</tbody>
+</table>
+<h3>调优</h3>
+<pre class="codehilite"><code class="language-bash"># 调整 GC 目标 CPU 占比（默认 100，越小越激进）
+export GOGC=50
+
+# 查看 GC 日志
+export GODEBUG=gctrace=1
+</code></pre>
+
+<blockquote>
+<p>默认 <code>GOGC=100</code>：堆大小翻倍时触发 GC。绝大部分场景不需要调优。</p>
+</blockquote>
+<h2>并发模型</h2>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>说明</th>
+<th>Go 实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSP</strong></td>
+<td>Communicating Sequential Processes，通过通信共享数据</td>
+<td>channel（goroutine + channel）</td>
+</tr>
+<tr>
+<td><strong>共享内存</strong></td>
+<td>通过锁共享数据</td>
+<td><code>sync.Mutex</code>、<code>sync.RWMutex</code>、<code>sync.WaitGroup</code></td>
+</tr>
+<tr>
+<td><strong>Actor</strong></td>
+<td>每个 actor 有独立状态，通过消息通信</td>
+<td>无原生 Actor，可通过 goroutine + channel 模拟</td>
+</tr>
+</tbody>
+</table>
+<pre class="codehilite"><code class="language-go">// CSP 风格
+func worker(id int, jobs &lt;-chan int, results chan&lt;- int) {
+    for j := range jobs {
+        results &lt;- j * 2
+    }
+}
+
+// 共享内存风格
+var counter int
+var mu sync.Mutex
+// goroutine 中
+mu.Lock()
+counter++
+mu.Unlock()
+</code></pre>
+
+<h3>常用同步原语</h3>
+<pre class="codehilite"><code class="language-go">var wg sync.WaitGroup
+for i := 0; i &lt; 10; i++ {
+    wg.Add(1)
+    go func(n int) {
+        defer wg.Done()
+        fmt.Println(n)
+    }(i)
+}
+wg.Wait() // 等待所有 goroutine 结束
+</code></pre>
+
+<blockquote>
+<p><strong>Go 的哲学</strong>：尽量用 channel + goroutine 组合；性能瓶颈或保护内部状态时用 Mutex；不要用共享内存通信，以通信共享内存。</p>
+</blockquote>
+<h2>Gin — HTTP 框架</h2>
+<p>轻量高性能 Web 框架，基于 <code>httprouter</code>：</p>
+<pre class="codehilite"><code class="language-go">r := gin.Default()
+
+r.GET(&quot;/ping&quot;, func(c *gin.Context) {
+    c.JSON(200, gin.H{&quot;message&quot;: &quot;pong&quot;})
+})
+
+r.GET(&quot;/user/:name&quot;, func(c *gin.Context) {
+    name := c.Param(&quot;name&quot;)
+    c.String(200, &quot;Hello %s&quot;, name)
+})
+
+// 分组路由 + 中间件
+api := r.Group(&quot;/api&quot;)
+api.Use(gin.Logger())
+{
+    api.GET(&quot;/users&quot;, getUsers)
+    api.POST(&quot;/users&quot;, createUser)
+}
+
+r.Run(&quot;:8080&quot;)
+</code></pre>
+
+<h3>中间件</h3>
+<pre class="codehilite"><code class="language-go">func AuthMiddleware() gin.HandlerFunc {
+    return func(c *gin.Context) {
+        token := c.GetHeader(&quot;Authorization&quot;)
+        if token == &quot;&quot; {
+            c.AbortWithStatusJSON(401, gin.H{&quot;error&quot;: &quot;unauthorized&quot;})
+            return
+        }
+        c.Set(&quot;user&quot;, token)
+        c.Next()
+    }
+}
+</code></pre>
+
+<h2>GORM — ORM 框架</h2>
+<pre class="codehilite"><code class="language-go">type User struct {
+    ID        uint      `gorm:&quot;primaryKey&quot;`
+    Name      string    `gorm:&quot;size:100;not null&quot;`
+    Email     string    `gorm:&quot;uniqueIndex&quot;`
+    Age       int
+    CreatedAt time.Time
+}
+
+// 自动迁移
+db.AutoMigrate(&amp;User{})
+
+// CRUD
+db.Create(&amp;User{Name: &quot;Alice&quot;, Email: &quot;alice@example.com&quot;})
+
+var user User
+db.First(&amp;user, 1)                      // 按主键
+db.Where(&quot;email = ?&quot;, &quot;alice@example.com&quot;).First(&amp;user)
+
+db.Model(&amp;user).Update(&quot;age&quot;, 30)
+
+db.Delete(&amp;user)
+</code></pre>
+
+<h3>关联</h3>
+<pre class="codehilite"><code class="language-go">type Order struct {
+    ID       uint
+    UserID   uint
+    User     User     `gorm:&quot;foreignKey:UserID&quot;`
+    Products []Product `gorm:&quot;many2many:order_products&quot;`
+}
+</code></pre>
+
+<h3>Hook</h3>
+<pre class="codehilite"><code class="language-go">func (u *User) BeforeCreate(tx *gorm.DB) error {
+    u.Password = hashPassword(u.Password)
+    return nil
+}
+</code></pre>
+
+<h2>go-zero — 微服务框架</h2>
+<p>字节跳动出品的微服务框架，内置代码生成、服务治理：</p>
+<pre class="codehilite"><code class="language-go">// 定义 API（.api 文件）
+type Request struct {
+    Name string `form:&quot;name&quot;`
+}
+
+type Response struct {
+    Message string `json:&quot;message&quot;`
+}
+
+service user-api {
+    @handler GetUserHandler
+    get /user/:id (Request) returns (Response)
+}
+
+// 自动生成 handler/logic/svc 代码
+// goctl api go -api user.api -dir .
+
+// RPC 定义（.proto 文件）
+service User {
+    rpc GetUser(GetUserReq) returns (GetUserResp);
+}
+// goctl rpc proto -src user.proto -dir .
+</code></pre>
+
+<h3>内置能力</h3>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>服务注册发现</strong></td>
+<td>集成 etcd</td>
+</tr>
+<tr>
+<td><strong>熔断限流</strong></td>
+<td>自适应熔断、令牌桶限流</td>
+</tr>
+<tr>
+<td><strong>链路追踪</strong></td>
+<td>集成 OpenTelemetry</td>
+</tr>
+<tr>
+<td><strong>超时重试</strong></td>
+<td>内置超时控制、重试策略</td>
+</tr>
+<tr>
+<td>## GoFrame — 全栈开发框架</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>GoFrame（gf）是雨痕出品的全功能 Go 应用框架，ORM、缓存、日志、配置、验证、IOC 一体内置，不依赖第三方库：</p>
+<pre class="codehilite"><code class="language-go">package main
+
+import (
+    &quot;github.com/gogf/gf/v2/frame/g&quot;
+    &quot;github.com/gogf/gf/v2/net/ghttp&quot;
+)
+
+func main() {
+    s := g.Server()
+
+    s.BindHandler(&quot;/hello&quot;, func(r *ghttp.Request) {
+        r.Response.Write(&quot;Hello GoFrame&quot;)
+    })
+
+    s.Run()
+}
+</code></pre>
+
+<h3>核心能力</h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>gdb</strong></td>
+<td>内置 ORM，支持 MySQL / PostgreSQL / SQLite / SQL Server</td>
+</tr>
+<tr>
+<td><strong>gredis</strong></td>
+<td>Redis 客户端封装，单例 + 集群模式</td>
+</tr>
+<tr>
+<td><strong>gcfg</strong></td>
+<td>配置管理，支持 yaml / toml / json / xml / ini</td>
+</tr>
+<tr>
+<td><strong>glog</strong></td>
+<td>日志模块，分级、异步、滚动</td>
+</tr>
+<tr>
+<td><strong>gcache</strong></td>
+<td>内存缓存，支持 LRU 淘汰</td>
+</tr>
+<tr>
+<td><strong>gview</strong></td>
+<td>模板引擎，类似 PHP 的 Blade</td>
+</tr>
+<tr>
+<td><strong>gvalid</strong></td>
+<td>数据验证，结构体标签驱动</td>
+</tr>
+</tbody>
+</table>
+<h3>路由注册方式</h3>
+<pre class="codehilite"><code class="language-go">s := g.Server()
+
+// 函数注册
+s.BindHandler(&quot;/user&quot;, func(r *ghttp.Request) { })
+
+// 对象注册（自动路由）
+type UserController struct{}
+func (c *UserController) Index(r *ghttp.Request) {   // /user/index
+    r.Response.Write(&quot;User Index&quot;)
+}
+func (c *UserController) Info(r *ghttp.Request) {     // /user/info
+    r.Response.Write(&quot;User Info&quot;)
+}
+s.BindObject(&quot;/user&quot;, new(UserController))
+
+// 分组路由 + 中间件
+s.Group(&quot;/api&quot;, func(group *ghttp.RouterGroup) {
+    group.Middleware(AuthMiddleware)
+    group.GET(&quot;/users&quot;, handler.List)
+    group.POST(&quot;/user&quot;, handler.Create)
+})
+</code></pre>
+
+<h3>IOC / DI — 内建容器</h3>
+<p>GoFrame 是 Go 生态里极少数自带 DI 容器的框架：</p>
+<pre class="codehilite"><code class="language-go">// 注册
+g.DB().SetDebug(true)
+
+// 通过 g 对象获取
+db := g.DB()
+redis := g.Redis()
+cfg := g.Cfg()
+
+// 自定义结构注入（garray 风格管理）
+type UserService struct {
+    DB    *gdb.Model  `inject:&quot;&quot;`
+    Cache *gcache.Cache `inject:&quot;&quot;`
+}
+</code></pre>
+
+<blockquote>
+<p>注意：GoFrame 的 DI 比 .NET 简陋，主要面向框架内置组件（DB/Redis/配置）的获取，业务层的 DI 建议结合 dig/wire 使用。</p>
+</blockquote>
+<h3>ORM — gdb</h3>
+<pre class="codehilite"><code class="language-go">// 链式操作
+g.Model(&quot;user&quot;).Where(&quot;id&quot;, 1).One()
+
+g.Model(&quot;user&quot;).Data(g.Map{
+    &quot;name&quot;: &quot;Bob&quot;,
+    &quot;age&quot;:  25,
+}).Insert()
+
+// 事务
+g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
+    tx.Model(&quot;order&quot;).Insert(order)
+    tx.Model(&quot;inventory&quot;).Where(&quot;id&quot;, productId).Decrement(&quot;stock&quot;, 1)
+    return nil
+})
+</code></pre>
+
+<h3>和 Gin / go-zero 对比</h3>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>Gin</th>
+<th>go-zero</th>
+<th>GoFrame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>轻量 HTTP 框架</td>
+<td>微服务框架</td>
+<td>全栈开发框架</td>
+</tr>
+<tr>
+<td><strong>ORM</strong></td>
+<td>无（需要 GORM）</td>
+<td>无（需要 GORM）</td>
+<td>内置 gdb</td>
+</tr>
+<tr>
+<td><strong>DI</strong></td>
+<td>无</td>
+<td>无</td>
+<td>内置简易 DI</td>
+</tr>
+<tr>
+<td><strong>代码生成</strong></td>
+<td>无</td>
+<td>goctl 代码生成</td>
+<td>gf gen 代码生成</td>
+</tr>
+<tr>
+<td><strong>学习成本</strong></td>
+<td>低</td>
+<td>中</td>
+<td>中高（全家桶）</td>
+</tr>
+<tr>
+<td><strong>适用项目</strong></td>
+<td>API / 微服务</td>
+<td>大型微服务</td>
+<td>单体 / 全栈 / 快速开发</td>
+</tr>
+</tbody>
+</table>
+<h3>最佳实践</h3>
+<pre class="codehilite"><code class="language-bash"># 安装 CLI 工具
+go install github.com/gogf/gf/v2/cmd/gf@latest
+
+# 创建新项目
+gf init my-project
+cd my-project
+
+# 生成 dao / model / controller
+gf gen dao
+gf gen service
+</code></pre>
+
+<blockquote>
+<p>选择建议：小型 API 用 Gin，大微服务用 go-zero，全栈单体或快速原型用 GoFrame——它内置了从 ORM 到权限到定时任务的所有东西，一个包都不用额外找。</p>
+</blockquote>
+<h2>AOP — 面向切面编程</h2>
+<p>Go 没有内置 AOP，常见实现方式：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gin 中间件</strong></td>
+<td>HTTP 层拦截</td>
+<td>Web 请求日志、鉴权</td>
+</tr>
+<tr>
+<td><strong>装饰器模式</strong></td>
+<td>包装接口，函数组合</td>
+<td>业务层日志、重试</td>
+</tr>
+<tr>
+<td><strong>代码生成</strong></td>
+<td>go generate + 模板</td>
+<td>编译期织入</td>
+</tr>
+<tr>
+<td><strong>反射代理</strong></td>
+<td><code>reflect</code> 动态调用</td>
+<td>通用拦截（性能牺牲大）</td>
+</tr>
+</tbody>
+</table>
+<pre class="codehilite"><code class="language-go">// 装饰器模式实现 AOP
+type UserService interface {
+    GetUser(id int) (User, error)
+}
+
+type loggingMiddleware struct {
+    next UserService
+}
+
+func (m *loggingMiddleware) GetUser(id int) (User, error) {
+    log.Printf(&quot;[AOP] 调用 GetUser id=%d&quot;, id)
+    user, err := m.next.GetUser(id)
+    log.Printf(&quot;[AOP] 返回 err=%v&quot;, err)
+    return user, err
+}
+
+// 使用
+var svc UserService = &amp;userServiceImpl{}
+svc = &amp;loggingMiddleware{next: svc}
+</code></pre>
+
+<h2>IOC — 控制反转 / 依赖注入</h2>
+<p>Go 没有官方的 DI 库，常用方案：</p>
+<pre class="codehilite"><code class="language-go">// 1. 手动注入（最简单的 IOC）
+type UserHandler struct {
+    svc UserService
+}
+
+func NewUserHandler(svc UserService) *UserHandler {
+    return &amp;UserHandler{svc: svc}
+}
+
+// 2. dig / wire — 自动 DI
+// go get go.uber.org/dig
+container := dig.New()
+container.Provide(NewUserService)
+container.Provide(NewUserHandler)
+container.Invoke(func(h *UserHandler) {
+    h.ServeHTTP()
+})
+
+// Google Wire — 编译期注入
+// wire.Build(NewUserService, NewUserHandler)
+</code></pre>
+
+<h2>etcd — 分布式键值存储</h2>
+<pre class="codehilite"><code class="language-go">import &quot;go.etcd.io/etcd/client/v3&quot;
+
+cli, _ := clientv3.New(clientv3.Config{
+    Endpoints:   []string{&quot;localhost:2379&quot;},
+    DialTimeout: 5 * time.Second,
+})
+defer cli.Close()
+
+// Put / Get
+cli.Put(ctx, &quot;/config/db&quot;, &quot;postgres://...&quot;)
+resp, _ := cli.Get(ctx, &quot;/config/db&quot;)
+fmt.Println(string(resp.Kvs[0].Value))
+
+// Watch
+ch := cli.Watch(ctx, &quot;/config/db&quot;)
+for wresp := range ch {
+    for _, ev := range wresp.Events {
+        fmt.Printf(&quot;Type: %s Key: %s Value: %s\n&quot;, ev.Type, ev.Kv.Key, ev.Kv.Value)
+    }
+}
+
+// Lease — 分布式锁
+lease, _ := cli.Grant(ctx, 10)
+cli.Put(ctx, &quot;/lock/mytask&quot;, &quot;holder&quot;, clientv3.WithLease(lease.ID))
+</code></pre>
+
+<h2>Redis — Go 操作</h2>
+<pre class="codehilite"><code class="language-go">import &quot;github.com/redis/go-redis/v9&quot;
+
+rdb := redis.NewClient(&amp;redis.Options{
+    Addr:     &quot;localhost:6379&quot;,
+    Password: &quot;&quot;,
+    DB:       0,
+})
+
+ctx := context.Background()
+
+// String
+rdb.Set(ctx, &quot;key&quot;, &quot;value&quot;, 0)
+val, _ := rdb.Get(ctx, &quot;key&quot;).Result()
+
+// Hash
+rdb.HSet(ctx, &quot;user:1&quot;, &quot;name&quot;, &quot;Alice&quot;, &quot;age&quot;, 30)
+
+// List
+rdb.LPush(ctx, &quot;queue&quot;, &quot;task1&quot;)
+
+// Pub/Sub
+pubsub := rdb.Subscribe(ctx, &quot;events&quot;)
+ch := pubsub.Channel()
+for msg := range ch {
+    fmt.Println(msg.Payload)
+}
+</code></pre>
+
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>Go 进阶</h1>
+<blockquote>
+<p>01 篇覆盖了语言基础，这篇深入日常开发绕不开的核心能力：context、测试、defer/panic/recover、sync 原语、stdlib 路由和 Kratos 微服务框架。</p>
+</blockquote>
+<h2>Context — 上下文</h2>
+<p><code>context.Context</code> 是 Go 最核心的接口之一，贯穿 goroutine 的整个生命周期：</p>
+<pre class="codehilite"><code class="language-go">type Context interface {
+    Deadline() (deadline time.Time, ok bool)
+    Done() &lt;-chan struct{}
+    Err() error
+    Value(key any) any
+}
+</code></pre>
+
+<h3>三大用途</h3>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>取消传播</strong></td>
+<td>父 goroutine 取消时，所有子 goroutine 自动取消</td>
+<td><code>ctx, cancel := context.WithCancel(parent)</code></td>
+</tr>
+<tr>
+<td><strong>超时控制</strong></td>
+<td>指定时间后自动取消</td>
+<td><code>context.WithTimeout(ctx, 5*time.Second)</code></td>
+</tr>
+<tr>
+<td><strong>传值</strong></td>
+<td>携带请求级数据（建议只传 trace ID 等元信息）</td>
+<td><code>context.WithValue(ctx, "traceId", "abc")</code></td>
+</tr>
+</tbody>
+</table>
+<h3>标准用法模式</h3>
+<pre class="codehilite"><code class="language-go">func handleRequest(ctx context.Context, req Request) (Response, error) {
+    // 1. 超时控制
+    ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+    defer cancel()
+
+    // 2. 调用下游服务——传递 ctx
+    result, err := fetchData(ctx, req.ID)
+    if err != nil {
+        return Response{}, err
+    }
+
+    return result, nil
+}
+
+func fetchData(ctx context.Context, id string) (Result, error) {
+    // 3. 检查是否已取消
+    select {
+    case &lt;-ctx.Done():
+        return Result{}, ctx.Err()
+    default:
+    }
+
+    // 4. 实际业务逻辑...
+}
+</code></pre>
+
+<h3>原则</h3>
+<blockquote>
+<ol>
+<li>Context 是函数第一个参数</li>
+<li>不把 Context 存在 struct 里（除非框架/标准库惯例）</li>
+<li><code>context.WithValue</code> 只传请求范围的元数据，不传可选参数</li>
+<li><code>cancel()</code> 必须 defer 调用，防止资源泄漏</li>
+</ol>
+</blockquote>
+<h2>defer / panic / recover</h2>
+<h3>defer — 延迟调用</h3>
+<pre class="codehilite"><code class="language-go">func readFile(path string) error {
+    f, err := os.Open(path)
+    if err != nil {
+        return err
+    }
+    defer f.Close()        // 函数返回时执行，即使中间 panic
+    defer func() {
+        if r := recover(); r != nil {
+            log.Printf(&quot;recovered: %v&quot;, r)
+        }
+    }()
+
+    // 业务逻辑...
+    return nil
+}
+</code></pre>
+
+<blockquote>
+<p>defer 是 LIFO 栈，参数在 defer 声明时求值（不是执行时）。</p>
+</blockquote>
+<h3>panic / recover — 异常兜底</h3>
+<pre class="codehilite"><code class="language-go">// recover 只在 defer 中有用
+func safeCall(fn func()) (err error) {
+    defer func() {
+        if r := recover(); r != nil {
+            err = fmt.Errorf(&quot;panic recovered: %v&quot;, r)
+        }
+    }()
+    fn()
+    return nil
+}
+</code></pre>
+
+<blockquote>
+<p><strong>原则</strong>：panic 表示程序无法继续（如数组越界、空指针），不要用 panic 替代 error 做常规错误处理。goroutine 里的 panic 会崩溃整个程序，每个入口 goroutine 都应该 recover。</p>
+</blockquote>
+<h2>Testing — 测试</h2>
+<h3>表驱动测试</h3>
+<p>Go 的测试风格以表驱动为核心：</p>
+<pre class="codehilite"><code class="language-go">func TestAdd(t *testing.T) {
+    tests := []struct {
+        name string
+        a, b int
+        want int
+    }{
+        {&quot;正数&quot;, 1, 2, 3},
+        {&quot;负数&quot;, -1, -2, -3},
+        {&quot;零&quot;, 0, 0, 0},
+    }
+
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            got := Add(tt.a, tt.b)
+            if got != tt.want {
+                t.Errorf(&quot;Add(%d, %d) = %d, want %d&quot;, tt.a, tt.b, got, tt.want)
+            }
+        })
+    }
+}
+</code></pre>
+
+<h3>Mock 接口</h3>
+<pre class="codehilite"><code class="language-go">// 被测试的接口
+type UserStore interface {
+    GetUser(id string) (User, error)
+}
+
+type UserService struct {
+    store UserStore
+}
+
+// 测试 mock
+type mockStore struct {
+    users map[string]User
+}
+
+func (m *mockStore) GetUser(id string) (User, error) {
+    u, ok := m.users[id]
+    if !ok {
+        return User{}, fmt.Errorf(&quot;not found&quot;)
+    }
+    return u, nil
+}
+
+func TestUserService_GetUser(t *testing.T) {
+    svc := &amp;UserService{store: &amp;mockStore{
+        users: map[string]User{&quot;1&quot;: {Name: &quot;Alice&quot;}},
+    }}
+    u, err := svc.GetUser(&quot;1&quot;)
+    // assert...
+}
+</code></pre>
+
+<h3>Benchmark</h3>
+<pre class="codehilite"><code class="language-go">func BenchmarkAdd(b *testing.B) {
+    for i := 0; i &lt; b.N; i++ {
+        Add(1, 2)
+    }
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-bash">go test ./...               # 全部测试
+go test -v -run TestAdd     # 运行特定测试
+go test -bench=.            # 基准测试
+go test -cover              # 覆盖率
+</code></pre>
+
+<h2>sync 原语补充</h2>
+<h3>RWMutex — 读写锁</h3>
+<pre class="codehilite"><code class="language-go">var mu sync.RWMutex
+var cache = make(map[string]Data)
+
+func Get(key string) Data {
+    mu.RLock()              // 读锁，可并发
+    defer mu.RUnlock()
+    return cache[key]
+}
+
+func Set(key string, val Data) {
+    mu.Lock()               // 写锁，互斥
+    defer mu.Unlock()
+    cache[key] = val
+}
+</code></pre>
+
+<h3>Once — 只执行一次</h3>
+<pre class="codehilite"><code class="language-go">var once sync.Once
+var conn *sql.DB
+
+func getDB() *sql.DB {
+    once.Do(func() {
+        var err error
+        conn, err = sql.Open(&quot;postgres&quot;, dsn)
+        if err != nil {
+            panic(err)
+        }
+    })
+    return conn
+}
+</code></pre>
+
+<h3>Pool — 对象池</h3>
+<pre class="codehilite"><code class="language-go">var bufPool = sync.Pool{
+    New: func() any {
+        return new(bytes.Buffer)
+    },
+}
+
+func process() {
+    buf := bufPool.Get().(*bytes.Buffer)
+    defer bufPool.Put(buf)
+    buf.Reset()
+    // 使用 buf...
+}
+</code></pre>
+
+<h3>Map — 并发安全 map（适合读多写少）</h3>
+<pre class="codehilite"><code class="language-go">var m sync.Map
+m.Store(&quot;key&quot;, &quot;value&quot;)
+v, ok := m.Load(&quot;key&quot;)
+m.Delete(&quot;key&quot;)
+m.Range(func(k, v any) bool {
+    fmt.Println(k, v)
+    return true    // 继续遍历
+})
+</code></pre>
+
+<h2>Go 1.22+ 标准库路由</h2>
+<p>Go 1.22 在 <code>net/http</code> 原生支持模式路由，不需要第三方框架就能写 REST API：</p>
+<pre class="codehilite"><code class="language-go">package main
+
+import (
+    &quot;fmt&quot;
+    &quot;log&quot;
+    &quot;net/http&quot;
+)
+
+func main() {
+    mux := http.NewServeMux()
+
+    // 路径参数
+    mux.HandleFunc(&quot;GET /api/users/{id}&quot;, func(w http.ResponseWriter, r *http.Request) {
+        id := r.PathValue(&quot;id&quot;)
+        fmt.Fprintf(w, &quot;User ID: %s&quot;, id)
+    })
+
+    // 通配符后缀
+    mux.HandleFunc(&quot;GET /files/{path...}&quot;, func(w http.ResponseWriter, r *http.Request) {
+        path := r.PathValue(&quot;path&quot;)
+        fmt.Fprintf(w, &quot;File: %s&quot;, path)
+    })
+
+    // 方法匹配
+    mux.HandleFunc(&quot;POST /api/users&quot;, createUser)
+    mux.HandleFunc(&quot;DELETE /api/users/{id}&quot;, deleteUser)
+
+    // 子路由
+    admin := http.NewServeMux()
+    admin.HandleFunc(&quot;GET /admin/stats&quot;, statsHandler)
+    mux.Handle(&quot;/admin/&quot;, admin)
+
+    log.Fatal(http.ListenAndServe(&quot;:8080&quot;, mux))
+}
+</code></pre>
+
+<blockquote>
+<p><strong>适用场景</strong>：小项目或不需要 Gin 中间件生态的 API 可以直接用 stdlib。大型项目仍推荐 Gin / Echo 的中间件链和参数校验。</p>
+</blockquote>
+<h2>Kratos — 微服务框架</h2>
+<p>B 站出品的微服务框架，核心是 transport（HTTP/gRPC）和 middleware 的解耦：</p>
+<pre class="codehilite"><code class="language-go">// 1. 定义 Service
+type UserService struct {
+    uc *biz.UserUsecase
+}
+
+func (s *UserService) GetUser(ctx context.Context, req *pb.GetUserRequest) (*pb.GetUserResponse, error) {
+    user, err := s.uc.Get(ctx, req.Id)
+    if err != nil {
+        return nil, err
+    }
+    return &amp;pb.GetUserResponse{User: user.ToProto()}, nil
+}
+
+// 2. 注册到 HTTP + gRPC 双协议
+httpSrv := http.NewServer(http.Address(&quot;:8000&quot;))
+grpcSrv := grpc.NewServer(grpc.Address(&quot;:9000&quot;))
+
+pb.RegisterUserHTTPServer(httpSrv, svc)
+pb.RegisterUserServer(grpcSrv, svc)
+
+// 3. 启动
+app := kratos.New(
+    kratos.Name(&quot;user-service&quot;),
+    kratos.Server(httpSrv, grpcSrv),
+)
+app.Run()
+</code></pre>
+
+<h3>四层架构</h3>
+<pre class="codehilite"><code class="language-go">// api/     — protobuf 定义 + 生成代码
+// service/ — transport 层，参数校验、HTTP/gRPC 适配
+// biz/     — 业务逻辑层（依赖 repo 接口）
+// data/    — 数据层（DB / 缓存 / 外部 API 实现）
+</code></pre>
+
+<h3>与 go-zero / GoFrame 对比</h3>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>go-zero</th>
+<th>GoFrame</th>
+<th>Kratos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>传输协议</strong></td>
+<td>HTTP 优先</td>
+<td>HTTP 优先</td>
+<td>HTTP + gRPC 双协议</td>
+</tr>
+<tr>
+<td><strong>架构</strong></td>
+<td>handler/logic/svc 三层</td>
+<td>MVC 风格</td>
+<td>service/biz/data 四层</td>
+</tr>
+<tr>
+<td><strong>代码生成</strong></td>
+<td>goctl</td>
+<td>gf gen</td>
+<td>protoc + kratos proto</td>
+</tr>
+<tr>
+<td><strong>注册发现</strong></td>
+<td>内置 etcd</td>
+<td>无</td>
+<td>接口化，可接入 etcd/consul/nacos</td>
+</tr>
+<tr>
+<td><strong>适用团队</strong></td>
+<td>中小团队</td>
+<td>全栈单体</td>
+<td>中大型微服务团队</td>
+</tr>
+</tbody>
+</table>
+<h3>使用方式</h3>
+<pre class="codehilite"><code class="language-bash"># 安装 CLI
+go install github.com/go-kratos/kratos/cmd/kratos/v2@latest
+
+# 创建项目
+kratos new user-service
+
+# 生成 proto 代码
+kratos proto add api/user/v1/user.proto
+kratos proto client api/user/v1/user.proto
+</code></pre>
+
+<blockquote>
+<p>选择建议：go-zero 适合 HTTP 优先 + goctl 代码生成的项目；GoFrame 适合全栈单体快速交付；Kratos 适合正统微服务 + gRPC 通信 + 分层清晰的团队。</p>
+</blockquote>
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>Go 实战：Gin + gRPC 项目</h1>
+<blockquote>
+<p>基础篇学了概念，进阶篇学了工具，这篇把它们串起来——从 Gin 的中间件链到 gRPC 双协议服务，模拟真实微服务的完整链路。</p>
+</blockquote>
+<h2>Gin 中间件链与错误处理</h2>
+<h3>自定义中间件</h3>
+<pre class="codehilite"><code class="language-go">package middleware
+
+import (
+    &quot;net/http&quot;
+    &quot;strings&quot;
+    &quot;github.com/gin-gonic/gin&quot;
+)
+
+func Auth(validTokens map[string]string) gin.HandlerFunc {
+    return func(c *gin.Context) {
+        token := c.GetHeader(&quot;Authorization&quot;)
+        token = strings.TrimPrefix(token, &quot;Bearer &quot;)
+
+        if user, ok := validTokens[token]; ok {
+            c.Set(&quot;user&quot;, user)
+            c.Next()
+            return
+        }
+
+        c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+            &quot;error&quot;: &quot;invalid token&quot;,
+        })
+    }
+}
+
+func Logger() gin.HandlerFunc {
+    return func(c *gin.Context) {
+        // 请求前
+        path := c.Request.URL.Path
+
+        // 请求后
+        c.Next()
+
+        status := c.Writer.Status()
+        if status &gt;= 400 {
+            gin.DefaultWriter.Write([]byte(path + &quot; → &quot; + http.StatusText(status) + &quot;\n&quot;))
+        }
+    }
+}
+</code></pre>
+
+<h3>路由分组 + 中间件组合</h3>
+<pre class="codehilite"><code class="language-go">r := gin.Default()
+
+// 公开路由
+r.GET(&quot;/health&quot;, healthCheck)
+
+// API v1——需要认证
+v1 := r.Group(&quot;/api/v1&quot;)
+v1.Use(Logger(), Auth(validTokens))
+{
+    v1.GET(&quot;/users&quot;, listUsers)
+    v1.POST(&quot;/users&quot;, createUser)
+    v1.GET(&quot;/users/:id&quot;, getUserByID)
+}
+
+// API v2——不同认证策略
+v2 := r.Group(&quot;/api/v2&quot;)
+v2.Use(Logger())
+{
+    v2.GET(&quot;/users&quot;, listUsersV2)
+}
+</code></pre>
+
+<h3>统一错误格式</h3>
+<pre class="codehilite"><code class="language-go">type APIError struct {
+    Code    int    `json:&quot;code&quot;`
+    Message string `json:&quot;message&quot;`
+    Detail  string `json:&quot;detail,omitempty&quot;`
+}
+
+func ErrorResponse(c *gin.Context, status int, msg string) {
+    c.AbortWithStatusJSON(status, APIError{
+        Code:    status,
+        Message: msg,
+    })
+}
+
+// 使用
+func getUserByID(c *gin.Context) {
+    id := c.Param(&quot;id&quot;)
+    user, err := service.GetUser(id)
+    if err != nil {
+        ErrorResponse(c, http.StatusNotFound, &quot;用户不存在&quot;)
+        return
+    }
+    c.JSON(http.StatusOK, user)
+}
+</code></pre>
+
+<h2>GORM 与事务</h2>
+<pre class="codehilite"><code class="language-go">type User struct {
+    ID        uint           `gorm:&quot;primaryKey&quot;`
+    Name      string         `gorm:&quot;size:100;not null&quot;`
+    Email     string         `gorm:&quot;uniqueIndex;size:100&quot;`
+    Age       int
+    Orders    []Order        `gorm:&quot;foreignKey:UserID&quot;`
+    CreatedAt time.Time
+}
+
+type Order struct {
+    ID        uint    `gorm:&quot;primaryKey&quot;`
+    UserID    uint
+    Product   string  `gorm:&quot;size:200&quot;`
+    Amount    float64
+    Status    string  `gorm:&quot;default:pending&quot;`
+}
+
+// 事务——创建用户 + 初始订单
+func CreateUserWithOrder(db *gorm.DB, name, email, product string, amount float64) error {
+    return db.Transaction(func(tx *gorm.DB) error {
+        user := User{Name: name, Email: email}
+        if err := tx.Create(&amp;user).Error; err != nil {
+            return err
+        }
+
+        order := Order{UserID: user.ID, Product: product, Amount: amount}
+        if err := tx.Create(&amp;order).Error; err != nil {
+            return err
+        }
+
+        return nil
+    })
+}
+</code></pre>
+
+<h2>gRPC 服务端 + 客户端</h2>
+<h3>定义 proto</h3>
+<pre class="codehilite"><code class="language-protobuf">syntax = &quot;proto3&quot;;
+package user;
+
+service UserService {
+    rpc GetUser(GetUserRequest) returns (User);
+    rpc ListUsers(ListUsersRequest) returns (stream User);
+    rpc CreateUser(CreateUserRequest) returns (User);
+}
+
+message GetUserRequest { int32 id = 1; }
+message ListUsersRequest { string keyword = 1; }
+message CreateUserRequest { string name = 1; string email = 2; int32 age = 3; }
+
+message User {
+    int32 id = 1;
+    string name = 2;
+    string email = 3;
+    int32 age = 4;
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-bash">protoc --go_out=. --go-grpc_out=. user.proto
+</code></pre>
+
+<h3>服务端</h3>
+<pre class="codehilite"><code class="language-go">type userServer struct {
+    pb.UnimplementedUserServiceServer
+    db *gorm.DB
+}
+
+func (s *userServer) GetUser(ctx context.Context, req *pb.GetUserRequest) (*pb.User, error) {
+    var user User
+    if err := s.db.First(&amp;user, req.Id).Error; err != nil {
+        return nil, status.Errorf(codes.NotFound, &quot;user not found&quot;)
+    }
+    return user.ToProto(), nil
+}
+
+func (s *userServer) ListUsers(req *pb.ListUsersRequest, stream pb.UserService_ListUsersServer) error {
+    var users []User
+    query := s.db.Model(&amp;User{})
+    if req.Keyword != &quot;&quot; {
+        query = query.Where(&quot;name LIKE ?&quot;, &quot;%&quot;+req.Keyword+&quot;%&quot;)
+    }
+
+    rows, err := query.Rows()
+    if err != nil {
+        return err
+    }
+    defer rows.Close()
+
+    for rows.Next() {
+        var user User
+        s.db.ScanRows(rows, &amp;user)
+        if err := stream.Send(user.ToProto()); err != nil {
+            return err
+        }
+    }
+    return nil
+}
+</code></pre>
+
+<h3>客户端</h3>
+<pre class="codehilite"><code class="language-go">func main() {
+    conn, _ := grpc.Dial(&quot;localhost:50051&quot;, grpc.WithInsecure())
+    defer conn.Close()
+
+    client := pb.NewUserServiceClient(conn)
+
+    ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+    defer cancel()
+
+    // Unary
+    user, _ := client.GetUser(ctx, &amp;pb.GetUserRequest{Id: 1})
+    fmt.Println(user.Name)
+
+    // Server Stream
+    stream, _ := client.ListUsers(ctx, &amp;pb.ListUsersRequest{Keyword: &quot;A&quot;})
+    for {
+        u, err := stream.Recv()
+        if err == io.EOF { break }
+        fmt.Println(u.Name)
+    }
+}
+</code></pre>
+
+<h2>Kratos 微服务</h2>
+<h3>项目结构</h3>
+<pre class="codehilite"><code>user-service/
+├── api/          # proto 定义 + 生成代码
+│   └── user/v1/
+│       ├── user.proto
+│       ├── user.pb.go
+│       └── user_grpc.pb.go
+├── cmd/          # 入口
+│   └── server/
+│       ├── main.go
+│       ├── wire.go
+│       └── wire_gen.go
+├── internal/
+│   ├── service/  # transport 层
+│   ├── biz/      # 业务逻辑
+│   └── data/     # 数据访问
+└── configs/      # 配置文件
+</code></pre>
+
+<h3>main.go</h3>
+<pre class="codehilite"><code class="language-go">func main() {
+    // kratos 自动注入依赖
+    app, cleanup, err := wireApp()
+    if err != nil {
+        panic(err)
+    }
+    defer cleanup()
+
+    if err := app.Run(); err != nil {
+        panic(err)
+    }
+}
+</code></pre>
+
+<h3>biz 层（业务逻辑）</h3>
+<pre class="codehilite"><code class="language-go">package biz
+
+type User struct {
+    ID    int32
+    Name  string
+    Email string
+}
+
+type UserRepo interface {
+    GetUser(ctx context.Context, id int32) (*User, error)
+    CreateUser(ctx context.Context, u *User) (*User, error)
+}
+
+type UserUsecase struct {
+    repo UserRepo
+}
+
+func NewUserUsecase(repo UserRepo) *UserUsecase {
+    return &amp;UserUsecase{repo: repo}
+}
+
+func (uc *UserUsecase) Get(ctx context.Context, id int32) (*User, error) {
+    return uc.repo.GetUser(ctx, id)
+}
+</code></pre>
+
+<h3>data 层</h3>
+<pre class="codehilite"><code class="language-go">package data
+
+type userRepo struct {
+    data *Data
+    log  *log.Helper
+}
+
+func (r *userRepo) GetUser(ctx context.Context, id int32) (*biz.User, error) {
+    var u UserModel
+    if err := r.data.db.Where(&quot;id = ?&quot;, id).First(&amp;u).Error; err != nil {
+        return nil, err
+    }
+    return &amp;biz.User{ID: u.ID, Name: u.Name, Email: u.Email}, nil
+}
+</code></pre>
+
+<h2>笔记</h2>
+<h1>.NET Core 基础</h1>
+<h2>为什么需要掌握 .NET Core</h2>
+<blockquote>
+<p>.NET Core 是跨平台、高性能的托管运行时，广泛应用于微服务、云原生和 DevOps 工具链开发。理解其核心机制，才能写出高效、可维护的 .NET 应用。</p>
+</blockquote>
+<h2>核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLR</strong></td>
+<td>Common Language Runtime，负责 JIT 编译、GC 内存管理、异常处理</td>
+</tr>
+<tr>
+<td><strong>BCL</strong></td>
+<td>Base Class Library，基础类库，提供集合、IO、线程等</td>
+</tr>
+<tr>
+<td><strong>IL</strong></td>
+<td>Intermediate Language，C#/VB 编译后的中间码，运行时 JIT 为机器码</td>
+</tr>
+<tr>
+<td><strong>GC</strong></td>
+<td>分代垃圾回收（Gen 0/1/2），自动管理托管堆内存</td>
+</tr>
+<tr>
+<td><strong>Kestrel</strong></td>
+<td>跨平台的 ASP.NET Core Web 服务器</td>
+</tr>
+<tr>
+<td><strong>DI</strong></td>
+<td>内置依赖注入容器，管理对象的创建和生命周期</td>
+</tr>
+</tbody>
+</table>
+<h2>IOC — 控制反转 / 依赖注入</h2>
+<h3>为什么需要 IOC</h3>
+<p>写紧耦合代码容易测试难、扩展难。IOC（Inversion of Control）把对象创建的控制权交给容器，上层只声明"我需要什么"，不关心"谁来实现"。</p>
+<h3>.NET Core 内置 DI 容器</h3>
+<p>ASP.NET Core 在 <code>Program.cs</code> 中通过 <code>builder.Services</code> 注册服务：</p>
+<pre class="codehilite"><code class="language-csharp">var builder = WebApplication.CreateBuilder(args);
+
+// 注册服务到 DI 容器
+builder.Services.AddScoped&lt;IUserRepository, UserRepository&gt;();
+builder.Services.AddTransient&lt;ILogger, ConsoleLogger&gt;();
+builder.Services.AddSingleton&lt;ICache, RedisCache&gt;();
+
+var app = builder.Build();
+</code></pre>
+
+<h3>三种生命周期</h3>
+<table>
+<thead>
+<tr>
+<th>生命周期</th>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Singleton</strong></td>
+<td><code>AddSingleton&lt;T&gt;()</code></td>
+<td>整个应用生命周期内只创建一个实例</td>
+</tr>
+<tr>
+<td><strong>Scoped</strong></td>
+<td><code>AddScoped&lt;T&gt;()</code></td>
+<td>每个请求（Scope）内共享一个实例</td>
+</tr>
+<tr>
+<td><strong>Transient</strong></td>
+<td><code>AddTransient&lt;T&gt;()</code></td>
+<td>每次请求都创建新实例</td>
+</tr>
+</tbody>
+</table>
+<h3>构造函数注入</h3>
+<pre class="codehilite"><code class="language-csharp">public class UserService
+{
+    private readonly IUserRepository _repo;
+    private readonly ILogger&lt;UserService&gt; _logger;
+
+    // 由 DI 容器自动解析依赖
+    public UserService(IUserRepository repo, ILogger&lt;UserService&gt; logger)
+    {
+        _repo = repo;
+        _logger = logger;
+    }
+}
+</code></pre>
+
+<h3>手动解析（服务定位器模式，慎用）</h3>
+<pre class="codehilite"><code class="language-csharp">var service = app.Services.GetRequiredService&lt;IUserRepository&gt;();
+</code></pre>
+
+<blockquote>
+<p><strong>原则</strong>：构造函数注入 &gt; <code>IServiceProvider</code> 手动解析，后者容易导致隐式依赖。</p>
+</blockquote>
+<h2>AOP — 面向切面编程</h2>
+<h3>为什么需要 AOP</h3>
+<p>横切关注点（日志、缓存、鉴权、事务、异常处理）分散在每个业务方法中，重复且耦合。AOP（Aspect Oriented Programming）把这些逻辑抽取到"切面"中统一管理。</p>
+<h3>.NET 中实现 AOP 的方式</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>原理</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>过滤器（Filter）</strong></td>
+<td>ASP.NET Core 管道中的 ActionFilter / ExceptionFilter</td>
+<td>Web API 层横切逻辑</td>
+</tr>
+<tr>
+<td><strong>中间件（Middleware）</strong></td>
+<td>ASP.NET Core 请求管道</td>
+<td>请求/响应全局处理</td>
+</tr>
+<tr>
+<td><strong>动态代理（Castle.Core）</strong></td>
+<td>运行时生成代理类，拦截方法调用</td>
+<td>业务层 AOP（如事务）</td>
+</tr>
+<tr>
+<td><strong>Source Generator</strong></td>
+<td>编译时生成代码</td>
+<td>性能敏感场景</td>
+</tr>
+</tbody>
+</table>
+<h3>1. 过滤器（Filter）</h3>
+<pre class="codehilite"><code class="language-csharp">public class LoggingActionFilter : IActionFilter
+{
+    public void OnActionExecuting(ActionExecutingContext context)
+    {
+        Console.WriteLine($&quot;[AOP] 执行 {context.ActionDescriptor.DisplayName}&quot;);
+    }
+
+    public void OnActionExecuted(ActionExecutedContext context)
+    {
+        Console.WriteLine($&quot;[AOP] 完成 {context.ActionDescriptor.DisplayName}&quot;);
+    }
+}
+
+// 注册
+builder.Services.AddControllers(options =&gt;
+{
+    options.Filters.Add&lt;LoggingActionFilter&gt;();
+});
+</code></pre>
+
+<h3>2. 中间件（Middleware）</h3>
+<pre class="codehilite"><code class="language-csharp">app.Use(async (context, next) =&gt;
+{
+    var sw = Stopwatch.StartNew();
+    await next(context);
+    sw.Stop();
+    Console.WriteLine($&quot;[AOP] {context.Request.Path} 耗时 {sw.ElapsedMilliseconds}ms&quot;);
+});
+</code></pre>
+
+<h3>3. 动态代理（Castle.Core）</h3>
+<pre class="codehilite"><code class="language-csharp">// 安装：dotnet add package Castle.Core
+public class LoggingInterceptor : IInterceptor
+{
+    public void Intercept(IInvocation invocation)
+    {
+        Console.WriteLine($&quot;[AOP] 调用 {invocation.Method.Name}&quot;);
+        invocation.Proceed();
+        Console.WriteLine($&quot;[AOP] 返回 {invocation.Method.Name}&quot;);
+    }
+}
+
+// 使用
+var generator = new ProxyGenerator();
+var proxy = generator.CreateInterfaceProxyWithTarget&lt;IRepository&gt;(realRepo, new LoggingInterceptor());
+</code></pre>
+
+<h2>IOC + AOP 实战组合</h2>
+<p>典型的场景：<strong>使用 DI 注入服务，在服务上叠加 AOP 切面</strong>。</p>
+<pre class="codehilite"><code class="language-csharp">// 1. 定义接口和实现
+public interface IOrderService
+{
+    Task&lt;Order&gt; CreateOrderAsync(CreateOrderRequest request);
+}
+
+public class OrderService : IOrderService
+{
+    public async Task&lt;Order&gt; CreateOrderAsync(CreateOrderRequest request)
+    {
+        // 业务逻辑
+    }
+}
+
+// 2. 注册（Scoped 生命周期）
+builder.Services.AddScoped&lt;IOrderService, OrderService&gt;();
+
+// 3. 通过 Filter / Middleware / Castle 切面统一处理日志、事务、鉴权
+</code></pre>
+
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>ASP.NET Core 中级</h1>
+<blockquote>
+<p>01 篇覆盖了 IOC / AOP 核心，这篇补上日常开发必备的 Middleware Pipeline、Configuration 体系和 EF Core。</p>
+</blockquote>
+<h2>Middleware Pipeline — 中间件管道</h2>
+<p>ASP.NET Core 的请求处理管道由中间件按顺序组成，每个中间件可以：
+- 处理请求并短路返回（<code>app.Run</code>）
+- 处理请求后传给下一个（<code>app.Use</code>）
+- 按路径分支（<code>app.Map</code>）</p>
+<h3>管道模型</h3>
+<pre class="codehilite"><code>Request → Middleware1 → Middleware2 → Middleware3 → Controller
+            ↓              ↓              ↓
+         Response ←  ← Response ←  ← Response
+</code></pre>
+
+<h3>三种注册方式</h3>
+<pre class="codehilite"><code class="language-csharp">// Use — 可以继续往下传
+app.Use(async (context, next) =&gt;
+{
+    Console.WriteLine(&quot;Before&quot;);
+    await next(context);
+    Console.WriteLine(&quot;After&quot;);
+});
+
+// Run — 终点中间件，不传下一个
+app.Run(async context =&gt;
+{
+    await context.Response.WriteAsync(&quot;Terminal&quot;);
+});
+
+// Map — 路径分支
+app.Map(&quot;/health&quot;, healthApp =&gt;
+{
+    healthApp.Run(async ctx =&gt;
+    {
+        await ctx.Response.WriteAsync(&quot;Healthy&quot;);
+    });
+});
+</code></pre>
+
+<h3>中间件顺序（重要）</h3>
+<p>注册顺序 = 执行顺序。反转顺序可能导致 bug：</p>
+<pre class="codehilite"><code class="language-csharp">var app = builder.Build();
+
+app.UseExceptionHandler();      // 1. 异常处理（最外层）
+app.UseHttpsRedirection();      // 2. HTTPS
+app.UseStaticFiles();           // 3. 静态文件
+app.UseRouting();               // 4. 路由
+app.UseCors();                  // 5. CORS
+app.UseAuthentication();        // 6. 身份认证
+app.UseAuthorization();         // 7. 授权
+app.MapControllers();           // 8. 控制器
+</code></pre>
+
+<blockquote>
+<p><strong>原则</strong>：异常处理放最前面，终结点放最后面。调错顺序是 ASP.NET Core 最常见的 bug 之一。</p>
+</blockquote>
+<h3>自定义中间件类</h3>
+<pre class="codehilite"><code class="language-csharp">public class RequestTimingMiddleware
+{
+    private readonly RequestDelegate _next;
+
+    public RequestTimingMiddleware(RequestDelegate next)
+    {
+        _next = next;
+    }
+
+    public async Task InvokeAsync(HttpContext context)
+    {
+        var sw = Stopwatch.StartNew();
+        await _next(context);
+        sw.Stop();
+
+        var logger = context.RequestServices.GetRequiredService&lt;ILogger&lt;RequestTimingMiddleware&gt;&gt;();
+        logger.LogInformation(&quot;{Path} 耗时 {Elapsed}ms&quot;,
+            context.Request.Path, sw.ElapsedMilliseconds);
+    }
+}
+
+// 注册
+app.UseMiddleware&lt;RequestTimingMiddleware&gt;();
+</code></pre>
+
+<h2>Configuration — 配置体系</h2>
+<h3>多数据源</h3>
+<p>ASP.NET Core 按优先级从多个源读取配置，后添加的覆盖先添加的：</p>
+<pre class="codehilite"><code class="language-csharp">var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration
+    .SetBasePath(Directory.GetCurrentDirectory())
+    .AddJsonFile(&quot;appsettings.json&quot;, optional: false)
+    .AddJsonFile($&quot;appsettings.{builder.Environment.EnvironmentName}.json&quot;, optional: true)
+    .AddEnvironmentVariables()
+    .AddCommandLine(args);
+</code></pre>
+
+<blockquote>
+<p>最终优先级：命令行 &gt; 环境变量 &gt; <code>appsettings.{env}.json</code> &gt; <code>appsettings.json</code> &gt; 默认值</p>
+</blockquote>
+<h3>Options 模式</h3>
+<pre class="codehilite"><code class="language-csharp">// 1. 定义配置类
+public class DatabaseOptions
+{
+    public const string SectionName = &quot;Database&quot;;
+
+    public string ConnectionString { get; set; } = &quot;&quot;;
+    public int MaxRetryCount { get; set; } = 3;
+    public bool EnableLogging { get; set; } = false;
+}
+
+// 2. 注册
+builder.Services.Configure&lt;DatabaseOptions&gt;(
+    builder.Configuration.GetSection(DatabaseOptions.SectionName));
+
+// 3. 注入使用
+public class UserService
+{
+    private readonly DatabaseOptions _dbOptions;
+
+    public UserService(IOptions&lt;DatabaseOptions&gt; dbOptions)
+    {
+        _dbOptions = dbOptions.Value;
+    }
+}
+</code></pre>
+
+<h3>三种 Options 接口</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>生命周期</th>
+<th>是否热更新</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IOptions&lt;T&gt;</code></td>
+<td>Singleton</td>
+<td>否</td>
+<td>启动时读取一次</td>
+</tr>
+<tr>
+<td><code>IOptionsSnapshot&lt;T&gt;</code></td>
+<td>Scoped</td>
+<td>是（每个请求重新读取）</td>
+<td>需要热更新的配置</td>
+</tr>
+<tr>
+<td><code>IOptionsMonitor&lt;T&gt;</code></td>
+<td>Singleton</td>
+<td>是（变更通知）</td>
+<td>后台服务使用</td>
+</tr>
+</tbody>
+</table>
+<pre class="codehilite"><code class="language-json">{
+  &quot;Database&quot;: {
+    &quot;ConnectionString&quot;: &quot;Server=localhost;Database=mydb&quot;,
+    &quot;MaxRetryCount&quot;: 5
+  }
+}
+</code></pre>
+
+<h2>Entity Framework Core — ORM 框架</h2>
+<h3>DbContext 与模型定义</h3>
+<pre class="codehilite"><code class="language-csharp">public class AppDbContext : DbContext
+{
+    public DbSet&lt;User&gt; Users =&gt; Set&lt;User&gt;();
+    public DbSet&lt;Order&gt; Orders =&gt; Set&lt;Order&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+    {
+        options.UseSqlServer(
+            &quot;Server=localhost;Database=mydb;Trusted_Connection=True&quot;);
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity&lt;User&gt;(entity =&gt;
+        {
+            entity.HasKey(e =&gt; e.Id);
+            entity.Property(e =&gt; e.Name).HasMaxLength(100).IsRequired();
+            entity.HasIndex(e =&gt; e.Email).IsUnique();
+        });
+    }
+}
+
+public class User
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = &quot;&quot;;
+    public string Email { get; set; } = &quot;&quot;;
+    public List&lt;Order&gt; Orders { get; set; } = new();
+}
+</code></pre>
+
+<h3>通过 DI 注册</h3>
+<pre class="codehilite"><code class="language-csharp">builder.Services.AddDbContext&lt;AppDbContext&gt;(options =&gt;
+    options.UseSqlServer(builder.Configuration.GetConnectionString(&quot;Default&quot;)));
+</code></pre>
+
+<h3>CRUD</h3>
+<pre class="codehilite"><code class="language-csharp">public class UserService
+{
+    private readonly AppDbContext _db;
+
+    public UserService(AppDbContext db) =&gt; _db = db;
+
+    // 创建
+    public async Task&lt;User&gt; CreateAsync(string name, string email)
+    {
+        var user = new User { Name = name, Email = email };
+        _db.Users.Add(user);
+        await _db.SaveChangesAsync();
+        return user;
+    }
+
+    // 查询
+    public async Task&lt;User?&gt; GetByIdAsync(int id) =&gt;
+        await _db.Users.FindAsync(id);
+
+    // 更新
+    public async Task UpdateEmailAsync(int id, string email)
+    {
+        var user = await _db.Users.FindAsync(id);
+        if (user is null) return;
+        user.Email = email;
+        await _db.SaveChangesAsync();
+    }
+
+    // 删除
+    public async Task DeleteAsync(int id)
+    {
+        var user = await _db.Users.FindAsync(id);
+        if (user is not null)
+        {
+            _db.Users.Remove(user);
+            await _db.SaveChangesAsync();
+        }
+    }
+}
+</code></pre>
+
+<h3>关联查询</h3>
+<pre class="codehilite"><code class="language-csharp">// 延迟加载（需配置）
+var user = await _db.Users.FindAsync(1);
+Console.WriteLine(user.Orders.Count);  // 触发额外查询
+
+// 预加载（Eager Loading）
+var users = await _db.Users
+    .Include(u =&gt; u.Orders)
+    .ThenInclude(o =&gt; o.Items)
+    .ToListAsync();
+
+// 投影
+var result = await _db.Users
+    .Where(u =&gt; u.Age &gt; 18)
+    .Select(u =&gt; new { u.Name, OrderCount = u.Orders.Count })
+    .ToListAsync();
+</code></pre>
+
+<h3>迁移</h3>
+<pre class="codehilite"><code class="language-bash"># 安装 CLI 工具
+dotnet tool install --global dotnet-ef
+
+# 创建迁移
+dotnet ef migrations Add InitialCreate
+
+# 更新数据库
+dotnet ef database update
+
+# 生成 SQL 脚本（上线审核用）
+dotnet ef migrations script
+</code></pre>
+
+<h3>EF Core 对照 GORM</h3>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>EF Core</th>
+<th>GORM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>上下文</strong></td>
+<td><code>DbContext</code></td>
+<td><code>*gorm.DB</code></td>
+</tr>
+<tr>
+<td><strong>模型配置</strong></td>
+<td>Fluent API / Data Annotation</td>
+<td>结构体标签 (<code>gorm:"..."</code>)</td>
+</tr>
+<tr>
+<td><strong>迁移</strong></td>
+<td><code>dotnet ef migrations</code></td>
+<td><code>AutoMigrate(&amp;Model{})</code></td>
+</tr>
+<tr>
+<td><strong>预加载</strong></td>
+<td><code>.Include(x =&gt; x.Orders)</code></td>
+<td><code>.Preload("Orders")</code></td>
+</tr>
+<tr>
+<td><strong>变更追踪</strong></td>
+<td>自动追踪（<code>ChangeTracker</code>）</td>
+<td>手动 <code>Save</code></td>
+</tr>
+<tr>
+<td><strong>生命周期</strong></td>
+<td><code>AddDbContext</code> 注册</td>
+<td>手动创建 <code>gorm.Open</code></td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>.NET Core 进阶</h1>
+<blockquote>
+<p>01 篇打基础、03 篇补中级，这篇深入高性能、Native AOT、gRPC、Polly 弹性和 Minimal API——生产环境中真正拉开差距的能力。</p>
+</blockquote>
+<h2>Span\&lt;T&gt; 与高性能内存</h2>
+<p><code>Span&lt;T&gt;</code> 和 <code>Memory&lt;T&gt;</code> 是 .NET Core 2.1+ 引入的零分配内存抽象，让 C# 可以在不 GC 分配的前提下操作连续内存：</p>
+<pre class="codehilite"><code class="language-csharp">// Span&lt;T&gt; — 栈上分配，不能装箱，不能作为字段（ref struct）
+Span&lt;byte&gt; buffer = stackalloc byte[256];
+
+// 切片零分配
+Span&lt;byte&gt; slice = buffer.Slice(10, 100);
+
+// 解析字符串无分配
+ReadOnlySpan&lt;char&gt; text = &quot;GET /api/users HTTP/1.1&quot;.AsSpan();
+ReadOnlySpan&lt;char&gt; method = text.Slice(0, 3);  // &quot;GET&quot;
+ReadOnlySpan&lt;char&gt; path = text.Slice(4, 10);   // &quot;/api/users&quot;
+</code></pre>
+
+<h3>常用高性能 API</h3>
+<pre class="codehilite"><code class="language-csharp">// 字符串解析
+int.TryParse(&quot;42&quot;.AsSpan(), out int value);
+
+// 编码解码
+Base64Url.Decode(&quot;dXNlcjpwYXNz&quot;.AsSpan());
+
+// 搜索
+ReadOnlySpan&lt;char&gt; data = &quot;hello world&quot;;
+int idx = data.IndexOf(&quot;world&quot;.AsSpan());
+
+// JSON 序列化（零分配路径）
+Utf8JsonReader reader = new Utf8JsonReader(jsonBytes);
+</code></pre>
+
+<h3>何时用</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>替代前</th>
+<th>用 Span 后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解析 HTTP 请求行</td>
+<td><code>string.Substring()</code> 产生临时字符串</td>
+<td><code>Slice()</code> 零 GC 分配</td>
+</tr>
+<tr>
+<td>处理大文件</td>
+<td><code>byte[]</code> 多次分配</td>
+<td><code>Span&lt;byte&gt;</code> 复用缓冲区</td>
+</tr>
+<tr>
+<td>序列化/反序列化</td>
+<td>字符串中间表示</td>
+<td>直接操作 <code>ReadOnlySpan&lt;byte&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>原则</strong>：热点路径用 <code>Span&lt;T&gt;</code> 消除临时分配，业务代码保持可读性优先。</p>
+</blockquote>
+<h3>ArrayPool — 数组池</h3>
+<pre class="codehilite"><code class="language-csharp">byte[] buffer = ArrayPool&lt;byte&gt;.Shared.Rent(4096);
+try
+{
+    // 使用 buffer
+}
+finally
+{
+    ArrayPool&lt;byte&gt;.Shared.Return(buffer, clearArray: false);
+}
+</code></pre>
+
+<h2>Native AOT — 原生编译</h2>
+<p>.NET 7+ 支持将 C# 直接编译为原生机器码，无需运行时 JIT，结果和 Go 一样是单二进制：</p>
+<pre class="codehilite"><code class="language-csharp">// .csproj
+&lt;PropertyGroup&gt;
+    &lt;PublishAot&gt;true&lt;/PublishAot&gt;
+&lt;/PropertyGroup&gt;
+</code></pre>
+
+<pre class="codehilite"><code class="language-bash">dotnet publish -c Release -r win-x64
+# 输出：bin/Release/net8.0/win-x64/publish/app.exe（~10MB）
+</code></pre>
+
+<h3>与 Go 编译对比</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>.NET Native AOT</th>
+<th>Go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>二进制大小</strong></td>
+<td>~5-15MB（含 runtime）</td>
+<td>~5-20MB</td>
+</tr>
+<tr>
+<td><strong>启动时间</strong></td>
+<td>&lt; 10ms（无需 JIT）</td>
+<td>&lt; 1ms</td>
+</tr>
+<tr>
+<td><strong>内存占用</strong></td>
+<td>~5-15MB</td>
+<td>~3-10MB</td>
+</tr>
+<tr>
+<td><strong>反射限制</strong></td>
+<td>不支持动态反射（需 RD.xml 或 Source Gen）</td>
+<td>运行时反射完整</td>
+</tr>
+<tr>
+<td><strong>动态加载</strong></td>
+<td>不支持 <code>Assembly.LoadFile</code></td>
+<td>不支持插件式加载</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>CLI 工具、FaaS、容器化微服务</td>
+<td>CLI 工具、FaaS、容器化微服务</td>
+</tr>
+</tbody>
+</table>
+<h3>限制</h3>
+<pre class="codehilite"><code class="language-csharp">// 以下代码在 AOT 下可能不工作
+var type = Type.GetType(&quot;SomeType&quot;);       // 类型可能被裁剪掉
+Activator.CreateInstance(type);            // 运行时创建失败
+JsonSerializer.Serialize(obj);             // 需 Source Generator 模式
+</code></pre>
+
+<h3>AOT 最佳实践</h3>
+<pre class="codehilite"><code class="language-csharp">// JSON 序列化用 Source Generator
+[JsonSerializable(typeof(MyResponse))]
+partial class AppJsonContext : JsonSerializerContext { }
+
+// 配置修剪（Trimming）白名单
+// 在 .csproj 中添加：
+// &lt;TrimmerRootAssembly Include=&quot;MyAssembly&quot; /&gt;
+</code></pre>
+
+<blockquote>
+<p><strong>选型建议</strong>：新项目/CLI 工具直接用 AOT；已有反射依赖的旧项目先评估兼容性。</p>
+</blockquote>
+<h2>gRPC — 高性能 RPC</h2>
+<p>与 Go 的 gRPC 生态对齐，.NET 的 <code>grpc-dotnet</code> 是官方原生实现：</p>
+<h3>定义 Proto</h3>
+<pre class="codehilite"><code class="language-protobuf">syntax = &quot;proto3&quot;;
+
+service UserService {
+    rpc GetUser (GetUserRequest) returns (User);
+    rpc ListUsers (ListUsersRequest) returns (stream User);
+}
+
+message GetUserRequest {
+    int32 id = 1;
+}
+message User {
+    int32 id = 1;
+    string name = 2;
+    string email = 3;
+}
+</code></pre>
+
+<h3>服务端</h3>
+<pre class="codehilite"><code class="language-csharp">public class UserServiceImpl : UserService.UserServiceBase
+{
+    private readonly AppDbContext _db;
+
+    public UserServiceImpl(AppDbContext db) =&gt; _db = db;
+
+    public override async Task&lt;User&gt; GetUser(GetUserRequest request,
+        ServerCallContext context)
+    {
+        var user = await _db.Users.FindAsync(request.Id);
+        if (user is null)
+            throw new RpcException(new Status(StatusCode.NotFound, &quot;用户不存在&quot;));
+
+        return new User
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email
+        };
+    }
+
+    // 服务端流式
+    public override async Task ListUsers(ListUsersRequest request,
+        IServerStreamWriter&lt;User&gt; responseStream,
+        ServerCallContext context)
+    {
+        await foreach (var user in _db.Users.AsAsyncEnumerable())
+        {
+            await responseStream.WriteAsync(user.ToProto());
+        }
+    }
+}
+</code></pre>
+
+<h3>注册</h3>
+<pre class="codehilite"><code class="language-csharp">builder.Services.AddGrpc();
+
+var app = builder.Build();
+app.MapGrpcService&lt;UserServiceImpl&gt;();
+app.Run();
+</code></pre>
+
+<blockquote>
+<p>.NET 的 gRPC 支持 HTTP/2 和 HTTP/3，与 Go 的 <code>protoc-gen-go-grpc</code> 完全互操作。</p>
+</blockquote>
+<h2>Polly — 弹性策略</h2>
+<p>Polly 是 .NET 社区的标准弹性库，处理重试、熔断、超时、舱壁隔离：</p>
+<pre class="codehilite"><code class="language-csharp">// 安装：dotnet add package Microsoft.Extensions.Http.Resilience
+
+builder.Services.AddHttpClient(&quot;ExternalApi&quot;)
+    .AddStandardResilienceHandler(options =&gt;
+    {
+        // 重试：最多 3 次，指数退避
+        options.Retry.MaxRetryAttempts = 3;
+        options.Retry.DelayGenerator = args =&gt;
+            ValueTask.FromResult&lt;TimeSpan?&gt;(TimeSpan.FromMilliseconds(200 * Math.Pow(2, args.AttemptNumber)));
+
+        // 熔断：10 秒内 50% 失败则熔断 30 秒
+        options.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(10);
+        options.CircuitBreaker.FailureThreshold = 0.5;
+        options.CircuitBreaker.BreakDuration = TimeSpan.FromSeconds(30);
+
+        // 超时：单次请求上限
+        options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(15);
+    });
+</code></pre>
+
+<h3>手动使用 Polly</h3>
+<pre class="codehilite"><code class="language-csharp">// 重试策略
+var retryPolicy = Policy
+    .Handle&lt;SqlException&gt;(ex =&gt; ex.Number == 1205)  // 死锁
+    .WaitAndRetryAsync(3, retryAttempt =&gt;
+        TimeSpan.FromMilliseconds(100 * Math.Pow(2, retryAttempt)));
+
+await retryPolicy.ExecuteAsync(() =&gt; db.SaveChangesAsync());
+
+// 熔断
+var circuitBreaker = Policy
+    .Handle&lt;HttpRequestException&gt;()
+    .CircuitBreakerAsync(5, TimeSpan.FromSeconds(30));
+
+// 超时
+var timeoutPolicy = Policy.TimeoutAsync(10);
+</code></pre>
+
+<h3>与 Go 生态对照</h3>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>.NET</th>
+<th>Go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>重试+退避</strong></td>
+<td>Polly / <code>HttpClientFactory</code></td>
+<td><code>go-resiliency</code> / <code>backoff</code></td>
+</tr>
+<tr>
+<td><strong>熔断</strong></td>
+<td>Polly CircuitBreaker</td>
+<td><code>sony/gobreaker</code></td>
+</tr>
+<tr>
+<td><strong>限流</strong></td>
+<td><code>System.Threading.RateLimiting</code></td>
+<td><code>rate</code> (golang.org/x/time)</td>
+</tr>
+<tr>
+<td><strong>超时</strong></td>
+<td><code>CancellationToken</code></td>
+<td><code>context.WithTimeout</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Minimal API — 轻量 API</h2>
+<p>.NET 6+ 的 Minimal API 让 C# 写 API 的体验接近 Gin / Express：</p>
+<pre class="codehilite"><code class="language-csharp">var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// 路由
+app.MapGet(&quot;/users/{id}&quot;, async (int id, AppDbContext db) =&gt;
+{
+    var user = await db.Users.FindAsync(id);
+    return user is not null ? Results.Ok(user) : Results.NotFound();
+});
+
+app.MapPost(&quot;/users&quot;, async (CreateUserRequest req, AppDbContext db) =&gt;
+{
+    var user = new User { Name = req.Name, Email = req.Email };
+    db.Users.Add(user);
+    await db.SaveChangesAsync();
+    return Results.Created($&quot;/users/{user.Id}&quot;, user);
+});
+
+// 分组
+var api = app.MapGroup(&quot;/api&quot;)
+    .RequireAuthorization();
+
+api.MapGet(&quot;/stats&quot;, StatsHandler);
+api.MapPost(&quot;/batch&quot;, BatchHandler);
+
+app.Run();
+</code></pre>
+
+<h3>Minimal API vs Controller</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Minimal API</th>
+<th>Controller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定义方式</strong></td>
+<td>委托/lambda</td>
+<td>类 + 属性</td>
+</tr>
+<tr>
+<td><strong>DI 注入</strong></td>
+<td>参数自动注入</td>
+<td>构造函数 + <code>[FromServices]</code></td>
+</tr>
+<tr>
+<td><strong>参数绑定</strong></td>
+<td>自动绑定</td>
+<td><code>[FromBody]</code> / <code>[FromQuery]</code> 显式标注</td>
+</tr>
+<tr>
+<td><strong>单元测试</strong></td>
+<td>集成测试为主</td>
+<td>可独立 Mock Controller</td>
+</tr>
+<tr>
+<td><strong>适用</strong></td>
+<td>小 API / 原型 / 简单微服务</td>
+<td>复杂业务 / 团队规范</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>建议</strong>：新项目中简单 CRUD 用 Minimal API，复杂逻辑用 Controller，互不冲突。</p>
+</blockquote>
+<h2>对照：N 层架构的 .NET 写法</h2>
+<p>把本篇所有进阶能力组合在一个典型微服务中：</p>
+<pre class="codehilite"><code class="language-csharp">// 1. Minimal API 入口
+var app = builder.Build();
+app.MapPost(&quot;/api/orders&quot;, async (
+    CreateOrderRequest req,
+    OrderService service,
+    CancellationToken ct) =&gt;
+{
+    var order = await service.CreateAsync(req, ct);
+    return Results.Created($&quot;/api/orders/{order.Id}&quot;, order);
+});
+
+// 2. Service 中用 Polly 弹性策略
+public class OrderService
+{
+    private readonly IAsyncPolicy _resiliencePolicy;
+
+    public async Task&lt;Order&gt; CreateAsync(CreateOrderRequest req, CancellationToken ct)
+    {
+        return await _resiliencePolicy.ExecuteAsync(async () =&gt;
+        {
+            // 3. EF Core + Span 高性能路径
+            var order = new Order { /* ... */ };
+
+            // 4. 发布事件到 Redis Stream / gRPC
+            await _eventBus.PublishAsync(order, ct);
+
+            return order;
+        });
+    }
+}
+
+// 5. Native AOT 发布
+// dotnet publish -c Release -r linux-x64 --self-contained -p:PublishAot=true
+</code></pre>
+
+<h2>笔记</h2>
+<p>（在此记录学习和实践中的理解）</p>
+<h1>.NET Core × Go 技术点对照与互相借鉴</h1>
+<blockquote>
+<p>同一根光谱的两端：.NET Core 厚重完善、体系成熟；Go 简洁克制、并发原生。对照不是为了分优劣，而是让两边开发者都看到"另一种写法"的可能。</p>
+</blockquote>
+<h2>总览对照表</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>.NET Core</th>
+<th>Go</th>
+<th>互相借鉴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>并发模型</strong></td>
+<td>Task + async/await + TPL</td>
+<td>goroutine + channel + select</td>
+<td>.NET 学 CSP 通信风格；Go 学结构化并发编排</td>
+</tr>
+<tr>
+<td><strong>依赖注入</strong></td>
+<td>内置 DI 容器，构造函数注入</td>
+<td>手动注入 / dig / wire</td>
+<td>Go 学内置容器的生命周期管理；.NET 学 wire 的编译期注入思路</td>
+</tr>
+<tr>
+<td><strong>AOP</strong></td>
+<td>Filter / Middleware / Castle 动态代理</td>
+<td>Gin 中间件 / 装饰器模式</td>
+<td>.NET 学装饰器链的简洁性；Go 学动态代理的统一拦截能力</td>
+</tr>
+<tr>
+<td><strong>GC</strong></td>
+<td>分代 GC（Gen 0/1/2），工作站/服务器模式</td>
+<td>非分代并发三色标记 GC</td>
+<td>.NET 关注 STW 延迟，学 Go 的并发标记设计</td>
+</tr>
+<tr>
+<td><strong>接口系统</strong></td>
+<td>显式 implements</td>
+<td>隐式满足（duck typing）</td>
+<td>.NET 的显式接口冲突解决更精确；Go 的隐式接口更灵活、测试更友好</td>
+</tr>
+<tr>
+<td><strong>反射</strong></td>
+<td><code>System.Reflection</code>，API 丰富</td>
+<td><code>reflect</code> 包，功能精炼</td>
+<td>.NET 反射太容易滥用，学 Go 的克制原则；Go 学 .NET 的 Emit 做高性能动态代码生成</td>
+</tr>
+<tr>
+<td><strong>泛型</strong></td>
+<td>1.0 就有的真泛型（reified）</td>
+<td>Go 1.18 引入，约束较严格</td>
+<td>Go 学 .NET 的协变/逆变和运行时类型保留</td>
+</tr>
+<tr>
+<td><strong>错误处理</strong></td>
+<td>try-catch 异常模型</td>
+<td>多返回值 + error 接口</td>
+<td>.NET 学 error 作为值显式处理；Go 学 panic-recover 的异常兜底机制</td>
+</tr>
+<tr>
+<td><strong>Http 框架</strong></td>
+<td>ASP.NET Core Middleware 管道</td>
+<td>Gin / Echo 中间件链</td>
+<td>设计惊人地相似，差异在生态丰富度</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 并发模型：Task ⇄ goroutine</h2>
+<h3>Go 的 CSP 风格</h3>
+<p>goroutine 和 channel 的思想是 <strong>"Do not communicate by sharing memory; instead, share memory by communicating"</strong>：</p>
+<pre class="codehilite"><code class="language-go">func worker(tasks &lt;-chan Task, results chan&lt;- Result) {
+    for task := range tasks {          // 从 channel 拿任务
+        results &lt;- process(task)       // 结果送回 channel
+    }
+}
+</code></pre>
+
+<h3>.NET 的 Task 风格</h3>
+<pre class="codehilite"><code class="language-csharp">await Task.WhenAll(
+    Enumerable.Range(0, 10).Select(i =&gt; ProcessAsync(i))
+);
+</code></pre>
+
+<h3>.NET 可以学习 Go 的</h3>
+<p><strong>CSP 通信风格</strong>：.NET 也有 <code>Channel&lt;T&gt;</code>（System.Threading.Channels），但大多数 .NET 开发者习惯用共享内存 + 锁或 TPL Dataflow。引入 channel 能写出更清晰的生产者-消费者模型：</p>
+<pre class="codehilite"><code class="language-csharp">// .NET 的 System.Threading.Channels，和 Go channel 思路一致
+var channel = Channel.CreateUnbounded&lt;Task&gt;();
+
+// 生产者
+await channel.Writer.WriteAsync(newTask);
+
+// 消费者
+await foreach (var task in channel.Reader.ReadAllAsync())
+{
+    await processTask(task);
+}
+</code></pre>
+
+<p><strong>结构化并发</strong>：Go 的 <code>errgroup</code> / <code>sync.WaitGroup</code> 让 .NET 开发者看到"没有 async/await 冒泡"的并发编排：</p>
+<pre class="codehilite"><code class="language-go">g, ctx := errgroup.WithContext(ctx)
+g.Go(func() error { return fetchData(ctx) })
+g.Go(func() error { return processData(ctx) })
+if err := g.Wait(); err != nil { ... }
+</code></pre>
+
+<h3>Go 可以学习 .NET 的</h3>
+<p><strong>结构化并发编排</strong>：.NET 的 <code>Task.WhenAll</code> / <code>Task.WhenAny</code> 和 CancellationToken 集成比 Go 的 channel + select 更直观：</p>
+<pre class="codehilite"><code class="language-csharp">// 超时 + 多个任务任意一个完成
+var completed = await Task.WhenAny(
+    ProcessAsync(ct),
+    Task.Delay(TimeSpan.FromSeconds(5), ct)
+);
+</code></pre>
+
+<p>Go 的 <code>context.WithTimeout</code> + <code>select</code> 能达到相同效果，但多了样板：</p>
+<pre class="codehilite"><code class="language-go">ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+defer cancel()
+
+select {
+case result := &lt;-processAsync(ctx):
+    // 完成
+case &lt;-ctx.Done():
+    // 超时
+}
+</code></pre>
+
+<p><strong>IAsyncEnumerable<T></strong>：.NET 的 <code>await foreach</code> 让流式消费非常自然：</p>
+<pre class="codehilite"><code class="language-csharp">await foreach (var item in GetDataStreamAsync(ct))
+{
+    Process(item);
+}
+</code></pre>
+
+<p>Go 的 channel + <code>for range</code> 语义等价，但 .NET 的 <code>CancellationToken</code> 不需要在 channel 里传递，框架层面自动中止。</p>
+<h2>2. IOC / DI</h2>
+<table>
+<thead>
+<tr>
+<th>建议</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Go → 学生命周期管理</strong></td>
+<td>.NET 的 <code>Singleton/Scoped/Transient</code> 三态是实用总结，Go 的 DI 方案（dig/wire）缺少类似的生命周期控制，可以通过 <code>sync.Pool</code> 或手搓实现</td>
+</tr>
+<tr>
+<td><strong>Go → 学构造函数注入风格</strong></td>
+<td>约定优于配置，构造函数参数就是依赖清单，一目了然</td>
+</tr>
+<tr>
+<td><strong>.NET → 学编译期 DI</strong></td>
+<td>.NET 的 <code>IServiceProvider</code> 运行时解析，Go 的 wire 在编译期生成注入代码，跑起来之前就能发现缺失依赖。.NET 社区的 <code>StrongInject</code> 已经在走这条路线</td>
+</tr>
+</tbody>
+</table>
+<h3>结构对比</h3>
+<pre class="codehilite"><code class="language-go">// Go（wire 编译期注入）
+func InitializeApp() (*App, error) {
+    wire.Build(NewConfig, NewDB, NewUserService, NewHandler)
+    return nil, nil
+}
+
+// 编译后 wire_gen.go
+func InitializeApp() (*App, error) {
+    config := NewConfig()
+    db := NewDB(config)
+    svc := NewUserService(db)
+    handler := NewHandler(svc)
+    return &amp;App{Handler: handler}, nil
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-csharp">// .NET（运行时注入）
+builder.Services.AddScoped&lt;IUserService, UserService&gt;();
+builder.Services.AddSingleton&lt;IDbConnection&gt;(sp =&gt;
+{
+    var config = sp.GetRequiredService&lt;IConfig&gt;();
+    return new SqlConnection(config.ConnectionString);
+});
+</code></pre>
+
+<h2>3. AOP</h2>
+<h3>结构对比</h3>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>.NET</th>
+<th>Go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HTTP 层</strong></td>
+<td><code>IActionFilter</code> / <code>IExceptionFilter</code></td>
+<td>Gin / Echo 中间件</td>
+</tr>
+<tr>
+<td><strong>管道层</strong></td>
+<td><code>app.Use(...)</code> Middleware</td>
+<td>Gin <code>r.Use(...)</code></td>
+</tr>
+<tr>
+<td><strong>业务层</strong></td>
+<td>Castle.Core 动态代理</td>
+<td>装饰器模式</td>
+</tr>
+<tr>
+<td><strong>编译期</strong></td>
+<td>Source Generator</td>
+<td><code>go generate</code> + 代码生成</td>
+</tr>
+</tbody>
+</table>
+<h3>Go 的装饰器链值得 .NET 学习</h3>
+<pre class="codehilite"><code class="language-go">func Logging(logger *slog.Logger) Decorator {
+    return func(f AnyFunc) AnyFunc {
+        return func(args ...any) ([]any, error) {
+            logger.Info(&quot;call&quot;, &quot;args&quot;, args)
+            result, err := f(args...)
+            logger.Info(&quot;return&quot;, &quot;result&quot;, result, &quot;err&quot;, err)
+            return result, err
+        }
+    }
+}
+
+// 使用
+handler = Logging(logger)(Metrics(monitor)(handler))
+</code></pre>
+
+<p>Go 没有动态代理（接口 + 反射做代价很高），但<strong>装饰器链</strong>的显式组合在可读性和调试上都比 Castle 的黑盒拦截要可控——.NET 可以借鉴这种"显式大于隐式"的 AOP 理念。</p>
+<h3>.NET 的动态代理值得 Go 学习</h3>
+<p>Go 社区目前在尝试用 <code>reflect</code> 做通用方法拦截，但性能差且 API 丑陋。.NET 的 <code>DispatchProxy</code> / Castle <code>IInterceptor</code> 展示了如何用动态代理<strong>统一处理所有横切关注点</strong>，Go 的 <code>go:generate</code> + 模板可以在编译期达到类似效果（如 Kratos 的中间件生成器）。</p>
+<h2>4. GC</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>.NET</th>
+<th>Go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分代</strong></td>
+<td>Gen 0/1/2 + 大对象堆 (LOH)</td>
+<td>非分代</td>
+</tr>
+<tr>
+<td><strong>算法</strong></td>
+<td>Mark-Compact + 并发标记</td>
+<td>三色标记清除</td>
+</tr>
+<tr>
+<td><strong>写屏障</strong></td>
+<td>卡片表 / SATB（快照）</td>
+<td>混合写屏障</td>
+</tr>
+<tr>
+<td><strong>STW 时间</strong></td>
+<td>工作站模式侧重延迟，服务器模式侧重吞吐</td>
+<td>目标 &lt; 500µs</td>
+</tr>
+<tr>
+<td><strong>调优</strong></td>
+<td>GC 模式 / 延迟级别 / 工作站 vs 服务器</td>
+<td>GOGC / <code>debug.SetGCPercent</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Go 的并发标记值得 .NET 学</h3>
+<p>Go 从 1.5 开始就做到几乎无 STW 的三色并发标记，.NET 到 .NET Core 3.0 才引入 Server GC 的并发标记，但 Gen 2 回收有时仍会触发 STW。Go 的<strong>非分代 + 并发标记</strong>思路说明：分代不是必须的，低延迟可以靠更好的并发算法实现。</p>
+<h3>.NET 的分代 GC 值得 Go 学</h3>
+<p>Go 的 GC 每次扫描全堆，大堆（&gt;10GB）时 CPU 开销明显。.NET 的分代策略（小对象在 Gen 0 就回收了大部分）说明：不是所有对象都需要全堆扫描。Go 社区讨论很久的分代 GC 方向（Go 1.24+ 已有实验性分代 GC），正是借鉴了 .NET 的分代思想。</p>
+<h2>5. 接口系统</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>.NET</th>
+<th>Go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>声明方式</strong></td>
+<td><code>interface IReader { ... }</code> + <code>class File : IReader</code></td>
+<td><code>type Reader interface { ... }</code>，类型隐式满足</td>
+</tr>
+<tr>
+<td><strong>显式实现</strong></td>
+<td><code>void IReader.Read() { }</code> 解决命名冲突</td>
+<td>不支持，通过嵌入解决</td>
+</tr>
+<tr>
+<td><strong>空接口</strong></td>
+<td><code>object</code> / 泛型</td>
+<td><code>interface{}</code>（1.18+ 的 <code>any</code> 等价）</td>
+</tr>
+<tr>
+<td><strong>泛型约束</strong></td>
+<td><code>where T : IComparable</code></td>
+<td><code>[T constraints.Comparable]</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Go 的隐式接口值得 .NET 学</h3>
+<p>Go 的隐式接口让<strong>模拟和测试极其轻松</strong>：</p>
+<pre class="codehilite"><code class="language-go">// 不需要改动生产代码就能 mock
+type mockStore struct{}
+func (m *mockStore) Get(id string) (Item, error) {
+    return Item{ID: id}, nil
+}
+var _ Store = (*mockStore)(nil) // 编译期检查
+</code></pre>
+
+<p>.NET 的 mock 需要接口或虚方法 + Moq/NSubstitute 运行时生成。Go 的方式更简单：定义一个接口，生产实现，测试用另一个实现替换。.NET 可以借鉴"接口属于使用者而非定义者"的思路——客户端代码定义自己需要的接口，而不是被动接受服务端定义的接口。</p>
+<h3>.NET 的显式接口实现值得 Go 学</h3>
+<pre class="codehilite"><code class="language-csharp">interface IReader { int Read(); }
+interface IDevice { int Read(); }
+
+class UsbDrive : IReader, IDevice
+{
+    int IReader.Read() =&gt; 0;   // 不同接口的同名方法可分别实现
+    int IDevice.Read() =&gt; 1;
+}
+</code></pre>
+
+<p>Go 遇到同名方法冲突只能靠嵌入 + 重命名，比较繁琐。Go 可以学习 .NET 的显式接口实现来避免接口冲突时的 hack。</p>
+<h2>6. 错误处理</h2>
+<pre class="codehilite"><code class="language-go">// Go — error 是值
+result, err := doSomething()
+if err != nil {
+    return fmt.Errorf(&quot;doSomething: %w&quot;, err)
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-csharp">// .NET — 异常
+try
+{
+    var result = await DoSomethingAsync();
+}
+catch (SqlException ex) when (ex.Number == 1205)
+{
+    _logger.LogWarning(&quot;死锁，重试&quot;);
+    // 重试
+}
+</code></pre>
+
+<h3>Go 的 error-as-value 值得 .NET 学</h3>
+<p>.NET 的异常开销大（展开调用栈、收集 StackTrace），不适合做常规流程控制。Go 显式检查 error 的思路，让 .NET 开发者思考：<strong>哪些错误真的需要异常？</strong> 验证错误、业务逻辑错误完全可以用 <code>Result&lt;T, E&gt;</code> 模式（OneOf / FluentResults）替代异常。</p>
+<h3>.NET 的异常兜底值得 Go 学</h3>
+<p>Go 的原则是"处理每个 error"，但实际项目中很容易出现：</p>
+<pre class="codehilite"><code class="language-go">err := doSomething()
+if err != nil {
+    log.Printf(&quot;something went wrong: %v&quot;, err)
+    // 然后忘记 return
+}
+// 在 nil err 后继续执行...
+</code></pre>
+
+<p>.NET 的 <code>try-catch-finally</code> + <code>throw</code> 保证异常被全局捕获，不会"忘记处理"。Go 可以学 .NET 的全局 recover 兜底 + 更规范的 error 包装（已有 <code>errors.Is/As</code>，还可以补上类似异常过滤器的能力）。</p>
+<h2>7. 工程实践互鉴</h2>
+<table>
+<thead>
+<tr>
+<th>建议</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Go → 学 DI 容器</strong></td>
+<td>Go 生态（dig / wire）缺少类似 .NET 的 Scoped 生命周期管理，大型项目需要手动实现</td>
+</tr>
+<tr>
+<td><strong>Go → 学 Source Generator 做 AOP</strong></td>
+<td>Go 的 <code>go generate</code> 可以更强，.NET 的 Roslyn Source Generator 给了编译期代码生成的范式</td>
+</tr>
+<tr>
+<td><strong>.NET → 学 build 速度</strong></td>
+<td>Go 的毫秒级编译是工程优势，.NET 可以借鉴增量编译 / 模块化</td>
+</tr>
+<tr>
+<td><strong>.NET → 学并发原语</strong></td>
+<td>channel + select + errgroup 的原生集成值得 .NET 的 <code>System.Threading.Channels</code> 推广和简化</td>
+</tr>
+<tr>
+<td><strong>Go → 学中间件规范</strong></td>
+<td>.NET 的 <code>IApplicationBuilder</code> + <code>UseMiddleware&lt;T&gt;</code> 是有良好规范的管道模式，Go 的各框架中间件签名不统一</td>
+</tr>
+<tr>
+<td><strong>.NET → 学部署体积</strong></td>
+<td>Go 单二进制部署比 .NET 的 runtime + dll 轻太多，.NET 的 Native AOT 正在追赶</td>
+</tr>
+<tr>
+<td><strong>Go → 学包管理成熟度</strong></td>
+<td>.NET 的 NuGet 作为中央仓库 + 版本锁定比 Go Modules 的语义更明确、冲突更少</td>
+</tr>
+</tbody>
+</table>
+<h2>总结</h2>
+<pre class="codehilite"><code>.NET Core = 工程完备性                    Go = 语言简洁性
+     |                                        |
+     |-- 完善的 DI 容器                   |-- CSP 原生并发
+     |-- 动态代理 AOP                     |-- 隐式接口
+     |-- 分代 GC                          |-- error-as-value
+     |-- 异常兜底                         |-- 编译速度
+     |-- 丰富的反射 API                   |-- 单二进制部署
+     |-- 泛型成熟度                       |-- 并发原语原生集成
+</code></pre>
+
+<p><strong>互相取经</strong>：.NET 从 Go 学"少即是多"的克制，Go 从 .NET 学"体系完整"的工程化。两者都在向彼此靠拢——.NET 的 Native AOT、Go 的泛型和实验性分代 GC 就是最好的证明。</p>
+<h2>笔记</h2>
+<p>（在此记录学习中的理解和后续补充）</p><div class="section-title">Part 3: 前端框架</div>
+<h1>Vue 基础</h1>
+<blockquote>
+<p>Vue 的核心哲学是"渐进式"——可以从一个 script 标签开始，逐渐扩展到完整的 SPA 工程。面试重点在响应式原理、组件通信和生命周期。</p>
+</blockquote>
+<h2>核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>响应式</strong></td>
+<td>数据变化自动驱动视图更新，Vue 3 基于 Proxy</td>
+</tr>
+<tr>
+<td><strong>模板</strong></td>
+<td>HTML 扩展语法 + <code>v-</code> 指令，编译时做静态提升</td>
+</tr>
+<tr>
+<td><strong>组件</strong></td>
+<td>可复用的 UI 单元，<code>.vue</code> 单文件组件（SFC）</td>
+</tr>
+<tr>
+<td><strong>MVVM</strong></td>
+<td>ViewModel 即组件实例，数据绑定自动同步 View 和 Model</td>
+</tr>
+</tbody>
+</table>
+<h2>创建应用</h2>
+<pre class="codehilite"><code class="language-javascript">// Vue 3
+import { createApp } from &quot;vue&quot;;
+import App from &quot;./App.vue&quot;;
+
+const app = createApp(App);
+app.mount(&quot;#app&quot;);
+</code></pre>
+
+<h2>模板语法</h2>
+<h3>插值</h3>
+<pre class="codehilite"><code class="language-vue">&lt;template&gt;
+  &lt;p&gt;{{ message }}&lt;/p&gt;
+  &lt;p v-text=&quot;message&quot;&gt;&lt;/p&gt;
+  &lt;p v-html=&quot;rawHtml&quot;&gt;&lt;/p&gt;
+&lt;/template&gt;
+</code></pre>
+
+<h3>指令</h3>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v-bind</code> / <code>:</code></td>
+<td>动态绑定属性</td>
+<td><code>:src="url"</code></td>
+</tr>
+<tr>
+<td><code>v-model</code></td>
+<td>双向绑定</td>
+<td><code>v-model="name"</code></td>
+</tr>
+<tr>
+<td><code>v-if</code> / <code>v-else-if</code> / <code>v-else</code></td>
+<td>条件渲染（惰性）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>v-show</code></td>
+<td>条件显示（CSS display）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>v-for</code></td>
+<td>列表渲染</td>
+<td><code>v-for="item in list" :key="item.id"</code></td>
+</tr>
+<tr>
+<td><code>v-on</code> / <code>@</code></td>
+<td>事件绑定</td>
+<td><code>@click="handle"</code></td>
+</tr>
+</tbody>
+</table>
+<h3>v-for + :key</h3>
+<pre class="codehilite"><code class="language-vue">&lt;li v-for=&quot;(item, index) in items&quot; :key=&quot;item.id&quot;&gt;
+  {{ index }}: {{ item.name }}
+&lt;/li&gt;
+</code></pre>
+
+<blockquote>
+<p><strong>必须绑定 <code>:key</code></strong> ，Vue 用 key 进行 DOM 复用优化，不用 key 会导致状态错乱。优先用唯一 id，不用 index。</p>
+</blockquote>
+<h2>响应式基础</h2>
+<h3>ref — 基本类型</h3>
+<pre class="codehilite"><code class="language-javascript">import { ref } from &quot;vue&quot;;
+
+const count = ref(0);
+count.value++;              // 取值/赋值必须 .value
+</code></pre>
+
+<h3>reactive — 对象</h3>
+<pre class="codehilite"><code class="language-javascript">import { reactive } from &quot;vue&quot;;
+
+const state = reactive({ count: 0, name: &quot;Alice&quot; });
+state.count++;              // 直接属性访问，不需要 .value
+state.name = &quot;Bob&quot;;
+</code></pre>
+
+<h3>ref vs reactive</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>ref</th>
+<th>reactive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>类型</strong></td>
+<td>任意（基本类型+对象）</td>
+<td>仅对象</td>
+</tr>
+<tr>
+<td><strong>访问</strong></td>
+<td><code>.value</code></td>
+<td>直接访问属性</td>
+</tr>
+<tr>
+<td><strong>解构</strong></td>
+<td>会丢失响应性（需 <code>toRefs</code>）</td>
+<td>会丢失响应性</td>
+</tr>
+<tr>
+<td><strong>替换</strong></td>
+<td>可以整体替换</td>
+<td>不可整体替换（用 <code>Object.assign</code>）</td>
+</tr>
+</tbody>
+</table>
+<h2>计算属性与侦听器</h2>
+<h3>computed</h3>
+<pre class="codehilite"><code class="language-javascript">const fullName = computed(() =&gt; `${firstName.value} ${lastName.value}`);
+
+// 可写
+const fullName = computed({
+  get: () =&gt; `${first.value} ${last.value}`,
+  set: (val) =&gt; { /* 拆分赋值 */ },
+});
+</code></pre>
+
+<blockquote>
+<p>computed 惰性求值 + 缓存（依赖不变不重算），methods 每次渲染都执行。</p>
+</blockquote>
+<h3>watch</h3>
+<pre class="codehilite"><code class="language-javascript">watch(count, (newVal, oldVal) =&gt; {
+  console.log(`count: ${oldVal} → ${newVal}`);
+});
+
+// 深度监听
+watch(() =&gt; state.obj, handler, { deep: true });
+
+// 立即执行
+watch(source, handler, { immediate: true });
+
+// 多源
+watch([count, name], ([newC, newN]) =&gt; { /* ... */ });
+</code></pre>
+
+<h3>watch vs computed</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>computed</th>
+<th>watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>语义</strong></td>
+<td>派生值</td>
+<td>副作用</td>
+</tr>
+<tr>
+<td><strong>缓存</strong></td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td><strong>异步</strong></td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td><strong>返回值</strong></td>
+<td>必须 return</td>
+<td>不需要</td>
+</tr>
+</tbody>
+</table>
+<h2>生命周期</h2>
+<pre class="codehilite"><code class="language-javascript">// Vue 3 Composition API
+onBeforeMount(() =&gt; { /* 挂载前 */ });
+onMounted(() =&gt; { /* DOM 已创建 */ });
+onBeforeUpdate(() =&gt; { /* 更新前 */ });
+onUpdated(() =&gt; { /* 更新完成 */ });
+onBeforeUnmount(() =&gt; { /* 卸载前——清理定时器/订阅 */ });
+onUnmounted(() =&gt; { /* 已卸载 */ });
+</code></pre>
+
+<pre class="codehilite"><code>创建 → setup()
+  ↓
+挂载 → onBeforeMount → onMounted
+  ↓
+更新 → onBeforeUpdate ↔ onUpdated
+  ↓
+卸载 → onBeforeUnmount → onUnmounted
+</code></pre>
+
+<blockquote>
+<p>面试常见问：<code>onMounted</code> 里发请求、<code>onUnmounted</code> 里清除副作用。</p>
+</blockquote>
+<h2>组件通信</h2>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>方向</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>props</strong></td>
+<td>父 → 子</td>
+<td><code>defineProps</code> 声明</td>
+</tr>
+<tr>
+<td><strong>emit</strong></td>
+<td>子 → 父</td>
+<td><code>defineEmits</code> 声明自定义事件</td>
+</tr>
+<tr>
+<td><strong>v-model</strong></td>
+<td>双向</td>
+<td>父子双向绑定，语法糖</td>
+</tr>
+<tr>
+<td><strong>provide/inject</strong></td>
+<td>祖先 → 后代</td>
+<td>深度传递不逐层 props</td>
+</tr>
+<tr>
+<td><strong>slot</strong></td>
+<td>父 → 子（内容）</td>
+<td>插槽分发内容</td>
+</tr>
+<tr>
+<td><strong>pinia / vuex</strong></td>
+<td>全局</td>
+<td>全局状态管理</td>
+</tr>
+</tbody>
+</table>
+<h3>Props</h3>
+<pre class="codehilite"><code class="language-vue">&lt;!-- Child.vue --&gt;
+&lt;script setup&gt;
+const props = defineProps({
+  title: String,
+  count: { type: Number, default: 0 },
+});
+&lt;/script&gt;
+</code></pre>
+
+<h3>Emit</h3>
+<pre class="codehilite"><code class="language-vue">&lt;script setup&gt;
+const emit = defineEmits([&quot;update&quot;]);
+emit(&quot;update&quot;, newValue);
+&lt;/script&gt;
+</code></pre>
+
+<h3>事件冒泡</h3>
+<p>Vue 事件不冒泡，子传父只能通过 <code>emit</code>。</p>
+<h2>条件与列表</h2>
+<pre class="codehilite"><code class="language-vue">&lt;template v-if=&quot;loading&quot;&gt;
+  &lt;Spinner /&gt;
+&lt;/template&gt;
+&lt;template v-else&gt;
+  &lt;Item v-for=&quot;item in list&quot; :key=&quot;item.id&quot; :item=&quot;item&quot; /&gt;
+&lt;/template&gt;
+</code></pre>
+
+<blockquote>
+<p><code>v-if</code> 和 <code>v-for</code> 不能同时用在同一个元素上（Vue 3 中 <code>v-if</code> 优先级高于 <code>v-for</code>）。</p>
+</blockquote>
+<h2>面试高频题</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>核心回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vue 2 vs Vue 3 区别</strong></td>
+<td>Composition API、Proxy 替代 defineProperty、Fragment、Teleport、Suspense、Tree-shaking</td>
+</tr>
+<tr>
+<td><strong>响应式原理</strong></td>
+<td>Vue 2 <code>Object.defineProperty</code>（无法监听新增/删除属性）→ Vue 3 <code>Proxy</code>（拦截全部操作）</td>
+</tr>
+<tr>
+<td><strong>为什么 :key 是必须的</strong></td>
+<td>虚拟 DOM diff 时用 key 标识节点复用，不用 key 可能导致状态错乱</td>
+</tr>
+<tr>
+<td><strong>v-if vs v-show</strong></td>
+<td>v-if 惰性（条件渲染），v-show 始终渲染（CSS display）；高频切换用 v-show</td>
+</tr>
+<tr>
+<td><strong>computed vs methods vs watch</strong></td>
+<td>computed 缓存+派生值、methods 不缓存、watch 异步副作用</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<h1>Vue 中级</h1>
+<blockquote>
+<p>基础篇掌握了组件和响应式，中级深入 Composition API、路由、状态管理、插槽和组合式函数——这些是真实项目的主力技能。</p>
+</blockquote>
+<h2>Composition API 深入</h2>
+<h3>setup 函数 vs \&lt;script setup&gt;</h3>
+<pre class="codehilite"><code class="language-vue">&lt;!-- 推荐（语法糖） --&gt;
+&lt;script setup&gt;
+import { ref, onMounted } from &quot;vue&quot;;
+const count = ref(0);
+onMounted(() =&gt; console.log(&quot;mounted&quot;));
+&lt;/script&gt;
+</code></pre>
+
+<blockquote>
+<p><code>&lt;script setup&gt;</code> 省去 <code>return</code>、顶层的 import/变量/函数直接在模板中使用，是 Vue 3 组件的标准写法。</p>
+</blockquote>
+<h3>响应式工具函数</h3>
+<pre class="codehilite"><code class="language-javascript">import { ref, reactive, toRefs, toRef, unref, isRef } from &quot;vue&quot;;
+
+// toRefs — 解构 reactive 不丢失响应性
+const state = reactive({ x: 0, y: 0 });
+const { x, y } = toRefs(state);    // x.value / y.value 保持响应
+
+// toRef — 单个属性转为 ref
+const xRef = toRef(state, &quot;x&quot;);
+
+// unref — 内部自动 .value（ref 取 value，非 ref 原样返回）
+const val = unref(maybeRef);       // 等价于 isRef(maybeRef) ? maybeRef.value : maybeRef
+
+// isRef / isReactive / isProxy — 类型判断
+</code></pre>
+
+<h3>shallowRef / shallowReactive</h3>
+<pre class="codehilite"><code class="language-javascript">const shallow = shallowRef({ a: 1, b: { c: 2 } });
+shallow.value.a = 2;              // 不触发更新！shallowRef 只追踪 .value 变化
+shallow.value = { a: 3, b: { } }; // 触发更新（整体替换）
+</code></pre>
+
+<blockquote>
+<p>性能场景：大对象只关心顶层引用变化，内部字段不变更时用 shallowRef 避免深层次追踪开销。</p>
+</blockquote>
+<h3>triggerRef</h3>
+<pre class="codehilite"><code class="language-javascript">const data = shallowRef([1, 2, 3]);
+data.value.push(4);               // shallowRef 不追踪数组内变化
+triggerRef(data);                 // 手动触发更新
+</code></pre>
+
+<h2>Vue Router</h2>
+<h3>路由配置</h3>
+<pre class="codehilite"><code class="language-javascript">import { createRouter, createWebHistory } from &quot;vue-router&quot;;
+
+const routes = [
+  { path: &quot;/&quot;, component: Home },
+  { path: &quot;/users/:id&quot;, component: UserDetail, props: true },
+  {
+    path: &quot;/admin&quot;,
+    component: AdminLayout,
+    children: [
+      { path: &quot;&quot;, component: Dashboard },           // /admin
+      { path: &quot;users&quot;, component: AdminUsers },     // /admin/users
+    ],
+  },
+  { path: &quot;/:pathMatch(.*)*&quot;, component: NotFound }, // 404
+];
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+});
+</code></pre>
+
+<h3>路由传参</h3>
+<pre class="codehilite"><code class="language-vue">// 1. params（路径参数）
+router.push({ name: &quot;User&quot;, params: { id: 1 } });
+
+// 2. query（查询字符串）
+router.push({ path: &quot;/search&quot;, query: { q: &quot;vue&quot; } });
+
+// 3. props 传递（推荐）
+// 路由配置: { path: &quot;/users/:id&quot;, component: UserDetail, props: true }
+// UserDetail 中 defineProps([&quot;id&quot;]) 直接接收
+</code></pre>
+
+<h3>导航守卫</h3>
+<pre class="codehilite"><code class="language-javascript">// 全局前置守卫
+router.beforeEach((to, from) =&gt; {
+  const isAuthenticated = localStorage.getItem(&quot;token&quot;);
+  if (to.meta.requiresAuth &amp;&amp; !isAuthenticated) {
+    return &quot;/login&quot;;                    // 重定向
+  }
+});
+
+// 独享守卫
+const routes = [
+  {
+    path: &quot;/admin&quot;,
+    component: Admin,
+    beforeEnter: (to, from) =&gt; { /* ... */ },
+  },
+];
+
+// 组件内守卫
+onBeforeRouteLeave((to, from) =&gt; {
+  // 离开确认弹窗
+});
+</code></pre>
+
+<h3>路由模式</h3>
+<pre class="codehilite"><code class="language-javascript">createWebHistory()    // History 模式（推荐），需服务端配置 fallback
+createWebHashHistory() // Hash 模式，兼容旧浏览器
+createMemoryHistory()  // 内存路由，SSR 场景
+</code></pre>
+
+<h2>Pinia — 状态管理</h2>
+<p>Pinia 是 Vue 官方推荐的状态管理库，替代 Vuex：</p>
+<pre class="codehilite"><code class="language-javascript">// stores/user.js
+import { defineStore } from &quot;pinia&quot;;
+
+export const useUserStore = defineStore(&quot;user&quot;, {
+  // Option API 风格
+  state: () =&gt; ({
+    name: &quot;&quot;,
+    token: null,
+    roles: [],
+  }),
+  getters: {
+    isAdmin: (state) =&gt; state.roles.includes(&quot;admin&quot;),
+    displayName: (state) =&gt; state.name || &quot;匿名用户&quot;,
+  },
+  actions: {
+    async login(username, password) {
+      const res = await api.login(username, password);
+      this.token = res.token;
+      this.name = res.name;
+      this.roles = res.roles;
+    },
+    logout() {
+      this.$reset();           // 重置到初始状态
+    },
+  },
+});
+</code></pre>
+
+<h3>Setup Store（推荐）</h3>
+<pre class="codehilite"><code class="language-javascript">export const useCounterStore = defineStore(&quot;counter&quot;, () =&gt; {
+  const count = ref(0);
+  const double = computed(() =&gt; count.value * 2);
+
+  function increment() {
+    count.value++;
+  }
+
+  return { count, double, increment };
+});
+</code></pre>
+
+<h3>在组件中使用</h3>
+<pre class="codehilite"><code class="language-vue">&lt;script setup&gt;
+import { useUserStore } from &quot;@/stores/user&quot;;
+import { storeToRefs } from &quot;pinia&quot;;
+
+const userStore = useUserStore();
+const { name, roles } = storeToRefs(userStore);  // 保持响应式解构
+const { login } = userStore;                      // actions 直接解构
+&lt;/script&gt;
+</code></pre>
+
+<h3>Pinia vs Vuex</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Pinia</th>
+<th>Vuex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TypeScript</strong></td>
+<td>原生支持</td>
+<td>需额外类型声明</td>
+</tr>
+<tr>
+<td><strong>DevTools</strong></td>
+<td>完整支持</td>
+<td>完整支持</td>
+</tr>
+<tr>
+<td><strong>mutation</strong></td>
+<td><strong>无</strong>（直接修改 state）</td>
+<td>需要 mutation</td>
+</tr>
+<tr>
+<td><strong>模块</strong></td>
+<td>扁平化（每个 store 独立）</td>
+<td>嵌套 modules</td>
+</tr>
+<tr>
+<td><strong>代码体积</strong></td>
+<td>~1KB</td>
+<td>~9KB</td>
+</tr>
+<tr>
+<td><strong>适用版本</strong></td>
+<td>Vue 3 首选</td>
+<td>Vue 2 / Vue 3 兼容</td>
+</tr>
+</tbody>
+</table>
+<h2>Slot — 插槽</h2>
+<h3>默认插槽</h3>
+<pre class="codehilite"><code class="language-vue">&lt;!-- Card.vue --&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;slot /&gt;
+&lt;/div&gt;
+
+&lt;!-- 使用 --&gt;
+&lt;Card&gt;
+  &lt;p&gt;这是卡片内容&lt;/p&gt;
+&lt;/Card&gt;
+</code></pre>
+
+<h3>具名插槽</h3>
+<pre class="codehilite"><code class="language-vue">&lt;!-- Layout.vue --&gt;
+&lt;header&gt;&lt;slot name=&quot;header&quot; /&gt;&lt;/header&gt;
+&lt;main&gt;&lt;slot /&gt;&lt;/main&gt;
+&lt;footer&gt;&lt;slot name=&quot;footer&quot; /&gt;&lt;/footer&gt;
+
+&lt;!-- 使用 --&gt;
+&lt;Layout&gt;
+  &lt;template #header&gt;Logo&lt;/template&gt;
+  &lt;p&gt;正文&lt;/p&gt;
+  &lt;template #footer&gt;版权信息&lt;/template&gt;
+&lt;/Layout&gt;
+</code></pre>
+
+<h3>作用域插槽</h3>
+<pre class="codehilite"><code class="language-vue">&lt;!-- List.vue —— 把数据暴露给父组件 --&gt;
+&lt;ul&gt;
+  &lt;li v-for=&quot;item in items&quot; :key=&quot;item.id&quot;&gt;
+    &lt;slot :item=&quot;item&quot; :index=&quot;index&quot; /&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- 使用 --&gt;
+&lt;List :items=&quot;users&quot;&gt;
+  &lt;template #default=&quot;{ item, index }&quot;&gt;
+    {{ index }}: {{ item.name }}
+  &lt;/template&gt;
+&lt;/List&gt;
+</code></pre>
+
+<h2>Teleport — 传送门</h2>
+<pre class="codehilite"><code class="language-vue">&lt;!-- 把模态框传送到 body 下，避免父组件的 overflow: hidden / z-index 影响 --&gt;
+&lt;Teleport to=&quot;body&quot;&gt;
+  &lt;div class=&quot;modal-overlay&quot;&gt;
+    &lt;div class=&quot;modal&quot;&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/Teleport&gt;
+</code></pre>
+
+<h2>组合式函数（Composables）</h2>
+<p>Vue 3 把组件逻辑提取为可复用的函数：</p>
+<pre class="codehilite"><code class="language-javascript">// useMouse.js
+import { ref, onMounted, onUnmounted } from &quot;vue&quot;;
+
+export function useMouse() {
+  const x = ref(0);
+  const y = ref(0);
+
+  function update(e) {
+    x.value = e.pageX;
+    y.value = e.pageY;
+  }
+
+  onMounted(() =&gt; window.addEventListener(&quot;mousemove&quot;, update));
+  onUnmounted(() =&gt; window.removeEventListener(&quot;mousemove&quot;, update));
+
+  return { x, y };
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-vue">&lt;script setup&gt;
+import { useMouse } from &quot;./useMouse&quot;;
+const { x, y } = useMouse();   // 直接复用状态和逻辑
+&lt;/script&gt;
+</code></pre>
+
+<blockquote>
+<p>Composables = React Hooks 的 Vue 等价物——带状态的逻辑复用单元。</p>
+</blockquote>
+<h2>面试高频题</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>核心回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Composition API vs Options API</strong></td>
+<td>Composition 按逻辑组织（功能内聚），Options 按选项类型分散（data/methods 分离）</td>
+</tr>
+<tr>
+<td><strong>\&lt;script setup&gt; 好处</strong></td>
+<td>省 return、类型推断更好、更少样板代码</td>
+</tr>
+<tr>
+<td><strong>Pinia 为什么淘汰 Vuex</strong></td>
+<td>TS 原生、无 mutation、扁平 store、Tree-shaking 友好</td>
+</tr>
+<tr>
+<td><strong>导航守卫的应用场景</strong></td>
+<td>鉴权跳转（beforeEach）、页面离开确认（onBeforeRouteLeave）、动态路由权限</td>
+</tr>
+<tr>
+<td><strong>slot 有什么场景</strong></td>
+<td>布局组件（Layout）、列表渲染（作用域插槽暴露数据）、组件扩展</td>
+</tr>
+<tr>
+<td><strong>Composables 解决了什么</strong></td>
+<td>逻辑复用（替代 mixin 的命名冲突和来源不明问题）</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<h1>Vue 进阶</h1>
+<blockquote>
+<p>中级篇掌握了 Composition API 和路由，进阶深入 SSR、性能优化、组合式函数设计模式和源码级理解——应对高级面试和复杂项目。</p>
+</blockquote>
+<h2>SSR — 服务端渲染</h2>
+<h3>CSR vs SSR vs SSG</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>CSR</th>
+<th>SSR</th>
+<th>SSG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>渲染位置</strong></td>
+<td>浏览器</td>
+<td>每次请求服务端</td>
+<td>构建时</td>
+</tr>
+<tr>
+<td><strong>首次内容 (FCP)</strong></td>
+<td>慢</td>
+<td>快</td>
+<td>最快</td>
+</tr>
+<tr>
+<td><strong>SEO</strong></td>
+<td>差</td>
+<td>好</td>
+<td>好</td>
+</tr>
+<tr>
+<td><strong>动态数据</strong></td>
+<td>实时</td>
+<td>实时</td>
+<td>静态</td>
+</tr>
+<tr>
+<td><strong>服务器负载</strong></td>
+<td>无</td>
+<td>有</td>
+<td>无</td>
+</tr>
+</tbody>
+</table>
+<h3>Nuxt 3 基础</h3>
+<pre class="codehilite"><code class="language-javascript">// nuxt.config.ts
+export default defineNuxtConfig({
+  ssr: true,                   // 开启 SSR
+  modules: [&quot;@nuxt/ui&quot;],
+  app: {
+    head: { title: &quot;My App&quot; },
+  },
+});
+</code></pre>
+
+<pre class="codehilite"><code class="language-vue">&lt;script setup&gt;
+// useFetch 自动处理 CSR/SSR
+const { data: users, pending } = await useFetch(&quot;/api/users&quot;);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-if=&quot;pending&quot;&gt;Loading...&lt;/div&gt;
+  &lt;div v-else&gt;
+    &lt;div v-for=&quot;user in users&quot; :key=&quot;user.id&quot;&gt;{{ user.name }}&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+
+<h3>Nuxt 页面与路由（文件系统路由）</h3>
+<pre class="codehilite"><code class="language-vue">&lt;!-- pages/index.vue → / --&gt;
+&lt;!-- pages/users/[id].vue → /users/:id --&gt;
+&lt;script setup&gt;
+const route = useRoute();
+const { data: user } = await useFetch(`/api/users/${route.params.id}`);
+&lt;/script&gt;
+</code></pre>
+
+<h3>渲染模式选择</h3>
+<pre class="codehilite"><code class="language-javascript">// 整个站点 SSG
+export default defineNuxtConfig({ ssr: false, target: &quot;static&quot; });
+
+// 混合——某些路由 SSG，某些 SSR
+export default defineNuxtConfig({
+  routeRules: {
+    &quot;/&quot;: { prerender: true },                          // SSG
+    &quot;/admin/**&quot;: { ssr: false },                       // SPA
+    &quot;/users/**&quot;: { swr: true },                        // ISR
+  },
+});
+</code></pre>
+
+<h3>数据获取策略</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useFetch</code></td>
+<td>最简方案，自动处理 CSR/SSR 双端</td>
+</tr>
+<tr>
+<td><code>useAsyncData</code></td>
+<td>复杂逻辑（自定义缓存/转换）</td>
+</tr>
+<tr>
+<td><code>$fetch</code></td>
+<td>仅客户端请求</td>
+</tr>
+<tr>
+<td><code>useLazyFetch</code></td>
+<td>非阻塞渲染（先显示 fallback）</td>
+</tr>
+</tbody>
+</table>
+<h2>性能优化</h2>
+<h3>虚拟列表</h3>
+<pre class="codehilite"><code class="language-vue">&lt;script setup&gt;
+import { ref, computed, onMounted } from &quot;vue&quot;;
+
+const items = ref([]);
+const visibleCount = 10;
+const startOffset = ref(0);
+const containerRef = ref(null);
+
+const visibleItems = computed(() =&gt;
+  items.value.slice(startOffset.value, startOffset.value + visibleCount)
+);
+
+function onScroll() {
+  const scrollTop = containerRef.value.scrollTop;
+  startOffset.value = Math.floor(scrollTop / itemHeight);
+}
+&lt;/script&gt;
+</code></pre>
+
+<h3>异步组件 + 代码分割</h3>
+<pre class="codehilite"><code class="language-vue">&lt;script setup&gt;
+import { defineAsyncComponent } from &quot;vue&quot;;
+
+// 按需加载——大组件才分割（超过 2KB 压缩后）
+const AdminPanel = defineAsyncComponent(() =&gt; import(&quot;./AdminPanel.vue&quot;));
+
+// 加载状态
+const AdminPanel = defineAsyncComponent({
+  loader: () =&gt; import(&quot;./AdminPanel.vue&quot;),
+  loadingComponent: Spinner,
+  delay: 200,               // 200ms 内加载完就不显示 loading
+  errorComponent: ErrorComp,
+  timeout: 3000,
+});
+&lt;/script&gt;
+</code></pre>
+
+<h3>keep-alive</h3>
+<pre class="codehilite"><code class="language-vue">&lt;!-- 缓存组件状态，切换回来不重新创建 --&gt;
+&lt;KeepAlive :max=&quot;5&quot;&gt;
+  &lt;component :is=&quot;currentTab&quot; /&gt;
+&lt;/KeepAlive&gt;
+</code></pre>
+
+<blockquote>
+<p>场景：Tab 切换、列表页→详情页→返回列表保持滚动位置。</p>
+</blockquote>
+<h3>defineAsyncComponent 分组</h3>
+<pre class="codehilite"><code class="language-javascript">// vite.config.js 配置 chunk 名称
+export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes(&quot;node_modules&quot;)) {
+            return &quot;vendor&quot;;
+          }
+        },
+      },
+    },
+  },
+});
+</code></pre>
+
+<h2>组合式函数设计模式</h2>
+<h3>状态工厂模式</h3>
+<pre class="codehilite"><code class="language-javascript">// useCounter.js — 可创建多个独立实例
+export function useCounter(initialValue = 0) {
+  const count = ref(initialValue);
+  const double = computed(() =&gt; count.value * 2);
+
+  function increment() { count.value++; }
+  function reset() { count.value = initialValue; }
+
+  return { count, double, increment, reset };
+}
+
+// 使用——每个组件有自己的独立 counter
+const counter1 = useCounter(0);
+const counter2 = useCounter(100);
+</code></pre>
+
+<h3>单例模式（全局状态）</h3>
+<pre class="codehilite"><code class="language-javascript">// useGlobalCounter.js — 全局唯一实例
+import { ref, computed } from &quot;vue&quot;;
+
+const globalCount = ref(0);     // 模块外声明，全局单例
+
+export function useGlobalCounter() {
+  const double = computed(() =&gt; globalCount.value * 2);
+
+  function increment() { globalCount.value++; }
+
+  return { count: globalCount, double, increment };
+}
+</code></pre>
+
+<h2>Teleport + Suspense + Transition</h2>
+<h3>Suspense</h3>
+<pre class="codehilite"><code class="language-vue">&lt;template&gt;
+  &lt;Suspense&gt;
+    &lt;template #default&gt;
+      &lt;AsyncComponent /&gt;        &lt;!-- 等待异步 setup 完成 --&gt;
+    &lt;/template&gt;
+    &lt;template #fallback&gt;
+      &lt;Spinner /&gt;
+    &lt;/template&gt;
+  &lt;/Suspense&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+// 异步组件内
+const data = await fetchData();  // setup 顶层 await
+&lt;/script&gt;
+</code></pre>
+
+<h3>Transition</h3>
+<pre class="codehilite"><code class="language-vue">&lt;Transition name=&quot;fade&quot; mode=&quot;out-in&quot;&gt;
+  &lt;component :is=&quot;currentView&quot; :key=&quot;currentView&quot; /&gt;
+&lt;/Transition&gt;
+
+&lt;style&gt;
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.3s;
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+&lt;/style&gt;
+</code></pre>
+
+<h2>面试高频题</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>核心回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SSR 解决了什么问题？</strong></td>
+<td>SEO 差、首屏白屏时间长</td>
+</tr>
+<tr>
+<td><strong>Nuxt 数据获取 useFetch vs $fetch</strong></td>
+<td>useFetch 双端（SSR 时在服务端请求），$fetch 仅客户端</td>
+</tr>
+<tr>
+<td><strong>虚拟列表为什么快？</strong></td>
+<td>只渲染可视区域 DOM，减少 DOM 节点和 diff 开销</td>
+</tr>
+<tr>
+<td><strong>defineAsyncComponent 的原理？</strong></td>
+<td>Webpack/Rollup 代码分割 + 异步加载 chunk + 加载状态管理</td>
+</tr>
+<tr>
+<td><strong>KeepAlive 怎么撤销？</strong></td>
+<td>include/exclude 控制哪些组件缓存，max 限制最大缓存数</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<h1>React 基础</h1>
+<blockquote>
+<p>React 的核心哲学是"声明式 UI"——UI 是状态的函数（UI = f(state)）。面试重点在 JSX、组件、Hooks 和状态管理。</p>
+</blockquote>
+<h2>核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JSX</strong></td>
+<td>JavaScript XML 语法扩展，编译为 <code>React.createElement</code> 调用</td>
+</tr>
+<tr>
+<td><strong>虚拟 DOM</strong></td>
+<td>JS 对象描述真实 DOM，通过 diff 算法最小化更新</td>
+</tr>
+<tr>
+<td><strong>单向数据流</strong></td>
+<td>数据从父组件流向子组件（props 不可变）</td>
+</tr>
+<tr>
+<td><strong>声明式</strong></td>
+<td>描述"UI 应该长什么样"，不关心"怎么操作 DOM"</td>
+</tr>
+</tbody>
+</table>
+<h2>创建应用</h2>
+<pre class="codehilite"><code class="language-jsx">import React from &quot;react&quot;;
+import { createRoot } from &quot;react-dom/client&quot;;
+import App from &quot;./App&quot;;
+
+const root = createRoot(document.getElementById(&quot;root&quot;));
+root.render(&lt;App /&gt;);
+</code></pre>
+
+<h2>JSX 规则</h2>
+<pre class="codehilite"><code class="language-jsx">// 1. 单根节点（或 Fragment）
+return (
+  &lt;&gt;
+    &lt;h1&gt;Title&lt;/h1&gt;
+    &lt;p&gt;Content&lt;/p&gt;
+  &lt;/&gt;
+);
+
+// 2. 表达式用 {} 包裹
+const name = &quot;Alice&quot;;
+return &lt;p&gt;Hello, {name}&lt;/p&gt;;
+
+// 3. 属性名驼峰
+&lt;div className=&quot;container&quot; onClick={handleClick} style={{ color: &quot;red&quot; }} /&gt;
+
+// 4. 条件渲染
+{isLoggedIn ? &lt;UserPanel /&gt; : &lt;LoginButton /&gt;}
+
+// 5. 列表渲染 + key
+{items.map(item =&gt; &lt;li key={item.id}&gt;{item.name}&lt;/li&gt;)}
+</code></pre>
+
+<h2>组件</h2>
+<h3>函数组件（推荐，16.8+）</h3>
+<pre class="codehilite"><code class="language-jsx">function Greeting({ name, age = 18 }) {
+  return &lt;p&gt;Hello, {name} (age: {age})&lt;/p&gt;;
+}
+</code></pre>
+
+<h3>Props</h3>
+<pre class="codehilite"><code class="language-jsx">// 父传子
+&lt;UserCard name=&quot;Alice&quot; email=&quot;alice@example.com&quot; /&gt;
+
+// 子组件接收
+function UserCard({ name, email, children }) {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;{email}&lt;/p&gt;
+      {children}   {/* 插槽内容 */}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<h2>状态管理</h2>
+<h3>useState</h3>
+<pre class="codehilite"><code class="language-jsx">import { useState } from &quot;react&quot;;
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
+      {/* 函数式更新（依赖前值） */}
+      &lt;button onClick={() =&gt; setCount(prev =&gt; prev + 1)}&gt;+1&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<blockquote>
+<p><strong>状态不可直接修改</strong>：<code>setCount(count + 1)</code> 而不是 <code>count++</code>。状态更新是异步批处理的。</p>
+</blockquote>
+<h3>状态提升</h3>
+<pre class="codehilite"><code class="language-jsx">function Parent() {
+  const [value, setValue] = useState(&quot;&quot;);
+  return (
+    &lt;&gt;
+      &lt;Input value={value} onChange={setValue} /&gt;
+      &lt;Display text={value} /&gt;
+    &lt;/&gt;
+  );
+}
+
+function Input({ value, onChange }) {
+  return &lt;input value={value} onChange={e =&gt; onChange(e.target.value)} /&gt;;
+}
+</code></pre>
+
+<blockquote>
+<p>多个子组件共享状态时，把状态提升到最近的共同父组件。</p>
+</blockquote>
+<h2>useEffect — 副作用</h2>
+<pre class="codehilite"><code class="language-jsx">import { useEffect } from &quot;react&quot;;
+
+function UserProfile({ userId }) {
+  const [user, setUser] = useState(null);
+
+  useEffect(() =&gt; {
+    // 挂载 / userId 变化时执行
+    fetch(`/api/users/${userId}`)
+      .then(res =&gt; res.json())
+      .then(setUser);
+
+    // 清理函数——组件卸载或 userId 变化前执行
+    return () =&gt; console.log(&quot;cleanup&quot;);
+  }, [userId]);  // 依赖数组
+
+  return &lt;div&gt;{user?.name}&lt;/div&gt;;
+}
+</code></pre>
+
+<h3>依赖数组</h3>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>执行时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useEffect(fn)</code></td>
+<td>每次渲染后执行</td>
+</tr>
+<tr>
+<td><code>useEffect(fn, [])</code></td>
+<td>仅挂载时执行一次</td>
+</tr>
+<tr>
+<td><code>useEffect(fn, [a, b])</code></td>
+<td>a 或 b 变化时执行</td>
+</tr>
+</tbody>
+</table>
+<h3>常见用法</h3>
+<pre class="codehilite"><code class="language-jsx">// 获取数据
+useEffect(() =&gt; {
+  fetchData().then(setData);
+}, []);
+
+// 订阅/事件
+useEffect(() =&gt; {
+  window.addEventListener(&quot;resize&quot;, handler);
+  return () =&gt; window.removeEventListener(&quot;resize&quot;, handler);
+}, []);
+
+// 更新标题
+useEffect(() =&gt; {
+  document.title = title;
+}, [title]);
+</code></pre>
+
+<h2>事件处理</h2>
+<pre class="codehilite"><code class="language-jsx">function Form() {
+  const [text, setText] = useState(&quot;&quot;);
+
+  function handleSubmit(e) {
+    e.preventDefault();    // 阻止默认行为
+    console.log(text);
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input value={text} onChange={e =&gt; setText(e.target.value)} /&gt;
+      &lt;button type=&quot;submit&quot;&gt;提交&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+
+<h2>条件渲染</h2>
+<pre class="codehilite"><code class="language-jsx">function Status({ isLoading, error, data }) {
+  if (isLoading) return &lt;Spinner /&gt;;
+  if (error) return &lt;Error msg={error.message} /&gt;;
+  return &lt;DataView data={data} /&gt;;
+}
+</code></pre>
+
+<h2>列表与 key</h2>
+<pre class="codehilite"><code class="language-jsx">function TodoList({ todos }) {
+  return (
+    &lt;ul&gt;
+      {todos.map(todo =&gt; (
+        &lt;li key={todo.id}&gt;
+          {todo.text}
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+
+<blockquote>
+<p><strong>key 必须唯一且稳定</strong>：用数据 id，不要用 index（会导致子组件状态错乱）。</p>
+</blockquote>
+<h2>组件生命周期（Hooks 映射）</h2>
+<table>
+<thead>
+<tr>
+<th>类组件</th>
+<th>Hooks 等价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>componentDidMount</code></td>
+<td><code>useEffect(fn, [])</code></td>
+</tr>
+<tr>
+<td><code>componentDidUpdate</code></td>
+<td><code>useEffect(fn, [deps])</code></td>
+</tr>
+<tr>
+<td><code>componentWillUnmount</code></td>
+<td><code>useEffect(() =&gt; fn =&gt; fn, [])</code> 的清理函数</td>
+</tr>
+<tr>
+<td><code>shouldComponentUpdate</code></td>
+<td><code>React.memo</code> / <code>useMemo</code></td>
+</tr>
+<tr>
+<td><code>constructor</code></td>
+<td><code>useState</code> / <code>useRef</code> 初始化</td>
+</tr>
+</tbody>
+</table>
+<h2>面试高频题</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>核心回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JSX 是什么？</strong></td>
+<td>语法糖，编译为 <code>React.createElement(type, props, ...children)</code></td>
+</tr>
+<tr>
+<td><strong>虚拟 DOM 比真实 DOM 快吗？</strong></td>
+<td>不一定，但能让开发者声明式编程 + 批量更新减少 DOM 操作</td>
+</tr>
+<tr>
+<td><strong>为什么 state 不能直接修改？</strong></td>
+<td>不可变性的需要——React 靠引用比较决定是否重渲染</td>
+</tr>
+<tr>
+<td><strong>useEffect 依赖数组为空 vs 不传 vs 有值</strong></td>
+<td><code>[]</code> 挂载一次、不传每次都执行、有值依赖变化执行</td>
+</tr>
+<tr>
+<td><strong>setState 是同步还是异步？</strong></td>
+<td>批处理——事件处理中异步，<code>setTimeout</code> / 原生事件中同步</td>
+</tr>
+<tr>
+<td><strong>为什么不要用 index 做 key？</strong></td>
+<td>列表插入/删除/重排时 index 变化，导致状态复用错乱</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<h1>React 中级</h1>
+<blockquote>
+<p>基础篇掌握了 JSX 和常用 Hooks，中级深入高级 Hooks、自定义 Hooks、Context、React Router、状态管理和性能优化基础。</p>
+</blockquote>
+<h2>深入 Hooks</h2>
+<h3>useReducer — 复杂状态</h3>
+<pre class="codehilite"><code class="language-jsx">import { useReducer } from &quot;react&quot;;
+
+const initialState = { count: 0 };
+
+function reducer(state, action) {
+  switch (action.type) {
+    case &quot;increment&quot;: return { count: state.count + 1 };
+    case &quot;decrement&quot;: return { count: state.count - 1 };
+    case &quot;reset&quot;:     return { count: action.payload };
+    default:          throw new Error(&quot;Unknown action&quot;);
+  }
+}
+
+function Counter() {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  return (
+    &lt;&gt;
+      &lt;p&gt;{state.count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; dispatch({ type: &quot;increment&quot; })}&gt;+&lt;/button&gt;
+      &lt;button onClick={() =&gt; dispatch({ type: &quot;decrement&quot; })}&gt;-&lt;/button&gt;
+      &lt;button onClick={() =&gt; dispatch({ type: &quot;reset&quot;, payload: 0 })}&gt;重置&lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre>
+
+<blockquote>
+<p><code>useState</code> 的底层就是 <code>useReducer</code>。多个状态关联变化或逻辑复杂时用 <code>useReducer</code>。</p>
+</blockquote>
+<h3>useRef — 引用与可变值</h3>
+<pre class="codehilite"><code class="language-jsx">import { useRef } from &quot;react&quot;;
+
+function TextInput() {
+  const inputRef = useRef(null);           // DOM 引用
+
+  function focus() {
+    inputRef.current.focus();
+  }
+
+  return &lt;input ref={inputRef} /&gt;;
+}
+
+// 保存跨渲染周期的可变值（不触发重渲染）
+function Timer() {
+  const intervalRef = useRef(null);
+
+  function start() {
+    intervalRef.current = setInterval(tick, 1000);
+  }
+
+  function stop() {
+    clearInterval(intervalRef.current);
+  }
+
+  useEffect(() =&gt; () =&gt; clearInterval(intervalRef.current), []);
+}
+</code></pre>
+
+<blockquote>
+<p><code>useRef</code> 返回的对象在组件整个生命周期内保持不变。修改 <code>.current</code> 不触发重渲染。</p>
+</blockquote>
+<h3>useContext — 跨层级共享</h3>
+<pre class="codehilite"><code class="language-jsx">import { createContext, useContext, useState } from &quot;react&quot;;
+
+// 1. 创建 Context
+const ThemeContext = createContext(&quot;light&quot;);
+
+// 2. Provider 提供值
+function App() {
+  const [theme, setTheme] = useState(&quot;light&quot;);
+  return (
+    &lt;ThemeContext.Provider value={{ theme, setTheme }}&gt;
+      &lt;Toolbar /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+// 3. 任意后代组件消费
+function Toolbar() {
+  const { theme, setTheme } = useContext(ThemeContext);
+  return (
+    &lt;button onClick={() =&gt; setTheme(theme === &quot;light&quot; ? &quot;dark&quot; : &quot;light&quot;)}&gt;
+      Current: {theme}
+    &lt;/button&gt;
+  );
+}
+</code></pre>
+
+<h3>useMemo — 记忆化值</h3>
+<pre class="codehilite"><code class="language-jsx">const sortedList = useMemo(() =&gt; {
+  return items.sort((a, b) =&gt; a.name.localeCompare(b.name));
+}, [items]);                          // items 不变就不重算
+</code></pre>
+
+<h3>useCallback — 记忆化函数</h3>
+<pre class="codehilite"><code class="language-jsx">const handleClick = useCallback(() =&gt; {
+  doSomething(id);
+}, [id]);                             // id 不变，函数引用不变
+</code></pre>
+
+<blockquote>
+<p><code>useMemo</code> 缓存值，<code>useCallback</code> 缓存函数。两者都是性能优化手段，<strong>不要默认使用</strong>——只在子组件依赖引用相等性（如 <code>React.memo</code> 包裹的组件）时才有收益。</p>
+</blockquote>
+<h3>useDeferredValue — 延迟更新</h3>
+<pre class="codehilite"><code class="language-jsx">const [query, setQuery] = useState(&quot;&quot;);
+const deferredQuery = useDeferredValue(query);   // 延迟更新，优先保证 UI 响应
+
+const suggestions = useMemo(() =&gt; {
+  return filterList(deferredQuery);
+}, [deferredQuery]);
+</code></pre>
+
+<blockquote>
+<p>适用于输入框 + 大列表过滤的场景，让输入保持流畅，过滤结果稍后渲染。</p>
+</blockquote>
+<h2>React Router</h2>
+<pre class="codehilite"><code class="language-jsx">import { createBrowserRouter, RouterProvider, useParams, useNavigate, Link, Outlet } from &quot;react-router-dom&quot;;
+
+const router = createBrowserRouter([
+  { path: &quot;/&quot;, element: &lt;Layout /&gt;,              // Layout 含 &lt;Outlet /&gt;
+    children: [
+      { index: true, element: &lt;Home /&gt; },
+      { path: &quot;users&quot;, element: &lt;UserList /&gt; },
+      { path: &quot;users/:id&quot;, element: &lt;UserDetail /&gt; },
+    ],
+  },
+  { path: &quot;*&quot;, element: &lt;NotFound /&gt; },
+]);
+
+function App() { return &lt;RouterProvider router={router} /&gt;; }
+
+// 组件内
+function UserDetail() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  return (
+    &lt;div&gt;
+      &lt;p&gt;User: {id}&lt;/p&gt;
+      &lt;button onClick={() =&gt; navigate(&quot;/users&quot;)}&gt;返回&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<h3>loader / action（v6.4+）</h3>
+<pre class="codehilite"><code class="language-jsx">const router = createBrowserRouter([
+  {
+    path: &quot;/users/:id&quot;,
+    loader: async ({ params }) =&gt; {
+      const res = await fetch(`/api/users/${params.id}`);
+      return res.json();
+    },
+    Component: UserDetail,
+  },
+]);
+
+function UserDetail() {
+  const user = useLoaderData();     // 路由加载的数据，无需 useEffect
+  // ...
+}
+</code></pre>
+
+<h2>Context + useReducer = 轻量状态管理</h2>
+<pre class="codehilite"><code class="language-jsx">// store.js
+const TodoContext = createContext(null);
+
+function todoReducer(state, action) {
+  switch (action.type) {
+    case &quot;add&quot;:    return [...state, action.payload];
+    case &quot;toggle&quot;: return state.map(t =&gt; t.id === action.id ? { ...t, done: !t.done } : t);
+    case &quot;delete&quot;: return state.filter(t =&gt; t.id !== action.id);
+    default:       return state;
+  }
+}
+
+export function TodoProvider({ children }) {
+  const [todos, dispatch] = useReducer(todoReducer, []);
+  return (
+    &lt;TodoContext.Provider value={{ todos, dispatch }}&gt;
+      {children}
+    &lt;/TodoContext.Provider&gt;
+  );
+}
+
+export function useTodos() {
+  return useContext(TodoContext);
+}
+</code></pre>
+
+<blockquote>
+<p>简单应用不需要 Redux——Context + useReducer 足够。只有当 Context 导致频繁重渲染时才考虑 Zustand / Redux Toolkit。</p>
+</blockquote>
+<h2>自定义 Hooks</h2>
+<pre class="codehilite"><code class="language-jsx">// useFetch.js
+import { useState, useEffect } from &quot;react&quot;;
+
+export function useFetch(url) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    let cancelled = false;
+    setLoading(true);
+
+    fetch(url)
+      .then(res =&gt; res.json())
+      .then(d =&gt; { if (!cancelled) setData(d); })
+      .catch(e =&gt; { if (!cancelled) setError(e); })
+      .finally(() =&gt; { if (!cancelled) setLoading(false); });
+
+    return () =&gt; { cancelled = true; };    // 防止竞态
+  }, [url]);
+
+  return { data, loading, error };
+}
+
+// 使用
+function UserList() {
+  const { data, loading } = useFetch(&quot;/api/users&quot;);
+  if (loading) return &lt;Spinner /&gt;;
+  return &lt;List data={data} /&gt;;
+}
+</code></pre>
+
+<blockquote>
+<p>自定义 Hook 以 <code>use</code> 开头，内部可以调用其他 Hooks，是实现逻辑复用的首选方式。</p>
+</blockquote>
+<h2>受控 vs 非受控组件</h2>
+<pre class="codehilite"><code class="language-jsx">// 受控——数据由 React 控制
+function Controlled() {
+  const [value, setValue] = useState(&quot;&quot;);
+  return &lt;input value={value} onChange={e =&gt; setValue(e.target.value)} /&gt;;
+}
+
+// 非受控——DOM 自己维护状态
+function Uncontrolled() {
+  const ref = useRef(null);
+  function handleSubmit() {
+    console.log(ref.current.value);
+  }
+  return &lt;input ref={ref} /&gt;;
+}
+</code></pre>
+
+<blockquote>
+<p>受控组件可预测、易调试；非受控组件性能好、适合表单很少交互的场景。React 多数场景推荐受控。</p>
+</blockquote>
+<h2>面试高频题</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>核心回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>useReducer 何时用</strong></td>
+<td>状态逻辑复杂、多个状态关联变化、或下一个状态依赖前一个状态</td>
+</tr>
+<tr>
+<td><strong>useRef 与 useState 区别</strong></td>
+<td>useRef 修改不触发重渲染，适合 DOM 引用/定时器 id</td>
+</tr>
+<tr>
+<td><strong>Context 的缺点</strong></td>
+<td>Provider 值变化时所有消费组件都重渲染，需配合 useMemo 或拆分 Context</td>
+</tr>
+<tr>
+<td><strong>React.memo 原理</strong></td>
+<td>浅比较 props，值不变跳过渲染。配合 useCallback/useMemo 使用</td>
+</tr>
+<tr>
+<td><strong>自定义 Hook 解决的问题</strong></td>
+<td>组件间带状态逻辑复用（避免 HOC / render props 嵌套地狱）</td>
+</tr>
+<tr>
+<td><strong>受控 vs 非受控</strong></td>
+<td>受控：React 控制输入值；非受控：DOM 自己管理，通过 ref 读取</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<h1>React 进阶</h1>
+<blockquote>
+<p>中级篇掌握了 Hooks 和路由，进阶深入 Suspense、性能优化、状态管理方案、Next.js 和测试——面试高级岗位的核心竞争力。</p>
+</blockquote>
+<h2>Suspense — 异步加载</h2>
+<h3>React.lazy + Suspense（代码分割）</h3>
+<pre class="codehilite"><code class="language-jsx">import { lazy, Suspense } from &quot;react&quot;;
+
+const AdminPanel = lazy(() =&gt; import(&quot;./AdminPanel&quot;));
+
+function App() {
+  return (
+    &lt;Suspense fallback={&lt;Spinner /&gt;}&gt;
+      &lt;AdminPanel /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+</code></pre>
+
+<h3>Suspense 数据获取（React 18+）</h3>
+<pre class="codehilite"><code class="language-jsx">// 配合 use + Suspense（未来范式）
+function UserProfile() {
+  const user = use(fetchUser(1));   // Suspense 边界自动处理 loading
+  return &lt;div&gt;{user.name}&lt;/div&gt;;
+}
+
+function App() {
+  return (
+    &lt;Suspense fallback={&lt;Skeleton /&gt;}&gt;
+      &lt;UserProfile /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+</code></pre>
+
+<blockquote>
+<p>Suspense 让数据获取和代码分割使用同一套 loading 机制，避免手动管理 <code>isLoading</code>。</p>
+</blockquote>
+<h3>Suspense 嵌套</h3>
+<pre class="codehilite"><code class="language-jsx">&lt;Suspense fallback={&lt;LayoutSkeleton /&gt;}&gt;
+  &lt;Layout&gt;
+    &lt;Suspense fallback={&lt;SidebarSkeleton /&gt;}&gt;
+      &lt;Sidebar /&gt;
+    &lt;/Suspense&gt;
+    &lt;Suspense fallback={&lt;ContentSkeleton /&gt;}&gt;
+      &lt;Content /&gt;
+    &lt;/Suspense&gt;
+  &lt;/Layout&gt;
+&lt;/Suspense&gt;
+</code></pre>
+
+<h2>useTransition — 过渡优先级</h2>
+<pre class="codehilite"><code class="language-jsx">import { useState, useTransition } from &quot;react&quot;;
+
+function SearchPage() {
+  const [query, setQuery] = useState(&quot;&quot;);
+  const [isPending, startTransition] = useTransition();
+
+  function handleChange(e) {
+    // 紧急更新——输入框实时响应
+    setQuery(e.target.value);
+
+    // 非紧急更新——结果列表延迟
+    startTransition(() =&gt; {
+      setSearchResults(filterList(e.target.value));
+    });
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;input value={query} onChange={handleChange} /&gt;
+      {isPending &amp;&amp; &lt;Spinner /&gt;}
+      &lt;Results list={searchResults} /&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<blockquote>
+<p><code>useTransition</code> 标记非紧急更新，React 在确保 UI 响应之后才执行它，避免输入卡顿。</p>
+</blockquote>
+<h2>性能优化方案</h2>
+<h3>React.memo + useMemo + useCallback</h3>
+<pre class="codehilite"><code class="language-jsx">// 子组件——props 不变就不重渲染
+const UserCard = React.memo(function UserCard({ user, onSelect }) {
+  return (
+    &lt;div onClick={() =&gt; onSelect(user.id)}&gt;
+      {user.name}
+    &lt;/div&gt;
+  );
+});
+
+function UserList({ users }) {
+  const handleSelect = useCallback((id) =&gt; {
+    navigate(`/users/${id}`);
+  }, [navigate]);
+
+  const sorted = useMemo(() =&gt;
+    [...users].sort((a, b) =&gt; a.name.localeCompare(b.name)),
+    [users]
+  );
+
+  return sorted.map(u =&gt; (
+    &lt;UserCard key={u.id} user={u} onSelect={handleSelect} /&gt;
+  ));
+}
+</code></pre>
+
+<h3>useDeferredValue</h3>
+<pre class="codehilite"><code class="language-jsx">const [text, setText] = useState(&quot;&quot;);
+const deferredText = useDeferredValue(text);    // 延迟值
+
+const list = useMemo(() =&gt; {
+  return bigList.filter(item =&gt; item.includes(deferredText));
+}, [deferredText]);
+
+return (
+  &lt;&gt;
+    &lt;input value={text} onChange={e =&gt; setText(e.target.value)} /&gt;
+    &lt;SlowList items={list} /&gt;
+  &lt;/&gt;
+);
+</code></pre>
+
+<h3>virtualization（虚拟列表）</h3>
+<pre class="codehilite"><code class="language-jsx">import { useVirtualizer } from &quot;@tanstack/react-virtual&quot;;
+
+function VirtualList({ items }) {
+  const parentRef = useRef(null);
+
+  const virtualizer = useVirtualizer({
+    count: items.length,
+    getScrollElement: () =&gt; parentRef.current,
+    estimateSize: () =&gt; 50,
+  });
+
+  return (
+    &lt;div ref={parentRef} style={{ height: &quot;400px&quot;, overflow: &quot;auto&quot; }}&gt;
+      &lt;div style={{ height: virtualizer.getTotalSize() }}&gt;
+        {virtualizer.getVirtualItems().map(virtualItem =&gt; (
+          &lt;div
+            key={virtualItem.key}
+            style={{
+              position: &quot;absolute&quot;,
+              top: 0,
+              transform: `translateY(${virtualItem.start}px)`,
+            }}
+          &gt;
+            {items[virtualItem.index].name}
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<h2>状态管理方案</h2>
+<h3>Zustand（轻量推荐）</h3>
+<pre class="codehilite"><code class="language-javascript">import { create } from &quot;zustand&quot;;
+
+const useStore = create((set) =&gt; ({
+  user: null,
+  token: null,
+  login: async (username, password) =&gt; {
+    const res = await api.login(username, password);
+    set({ user: res.user, token: res.token });
+  },
+  logout: () =&gt; set({ user: null, token: null }),
+}));
+
+// 组件中使用
+function UserPanel() {
+  const user = useStore((state) =&gt; state.user);
+  const login = useStore((state) =&gt; state.login);
+  // ...
+}
+</code></pre>
+
+<h3>Redux Toolkit（大型项目）</h3>
+<pre class="codehilite"><code class="language-javascript">import { createSlice, configureStore } from &quot;@reduxjs/toolkit&quot;;
+
+const userSlice = createSlice({
+  name: &quot;user&quot;,
+  initialState: { name: &quot;&quot;, token: null },
+  reducers: {
+    setUser: (state, action) =&gt; {
+      state.name = action.payload.name;
+      state.token = action.payload.token;
+    },
+    logout: (state) =&gt; {
+      state.name = &quot;&quot;;
+      state.token = null;
+    },
+  },
+});
+
+const store = configureStore({ reducer: { user: userSlice.reducer } });
+</code></pre>
+
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Zustand</th>
+<th>Redux Toolkit</th>
+<th>Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>体积</strong></td>
+<td>~1KB</td>
+<td>~12KB</td>
+<td>0（内置）</td>
+</tr>
+<tr>
+<td><strong>样板代码</strong></td>
+<td>极少</td>
+<td>中等</td>
+<td>少</td>
+</tr>
+<tr>
+<td><strong>中间件</strong></td>
+<td>插件式</td>
+<td>内置</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>性能</strong></td>
+<td>选择器避免重渲染</td>
+<td>选择器避免</td>
+<td>值变全重渲染</td>
+</tr>
+<tr>
+<td><strong>适用</strong></td>
+<td>中小项目</td>
+<td>大项目 / 团队规范</td>
+<td>简单跨层级传值</td>
+</tr>
+</tbody>
+</table>
+<h2>Next.js 核心</h2>
+<h3>App Router</h3>
+<pre class="codehilite"><code class="language-jsx">// app/page.js → /
+export default function Home() {
+  return &lt;div&gt;Home&lt;/div&gt;;
+}
+
+// app/users/[id]/page.js → /users/xxx
+export default async function UserPage({ params }) {
+  const user = await fetch(`/api/users/${params.id}`).then(r =&gt; r.json());
+
+  return &lt;div&gt;{user.name}&lt;/div&gt;;    // 服务端组件，默认 SSR
+}
+</code></pre>
+
+<h3>渲染策略</h3>
+<pre class="codehilite"><code class="language-javascript">// app/page.js
+export default async function Page() {
+  // 默认服务端组件——SSR
+}
+
+// &quot;use client&quot; 标记客户端组件
+// app/components/SearchBar.js
+&quot;use client&quot;;
+export default function SearchBar() {
+  const [query, setQuery] = useState(&quot;&quot;);
+  // ...
+}
+</code></pre>
+
+<h3>数据获取</h3>
+<pre class="codehilite"><code class="language-jsx">// 服务端组件——直接 fetch（缓存 + 去重）
+export default async function Page() {
+  const data = await fetch(&quot;https://api.example.com/data&quot;);
+
+  // 重新验证（ISR）
+  fetch(&quot;https://api.example.com/static&quot;, { next: { revalidate: 60 } });
+
+  // 不缓存
+  fetch(&quot;https://api.example.com/dynamic&quot;, { cache: &quot;no-store&quot; });
+}
+</code></pre>
+
+<h2>Testing</h2>
+<pre class="codehilite"><code class="language-jsx">import { render, screen, fireEvent } from &quot;@testing-library/react&quot;;
+import userEvent from &quot;@testing-library/user-event&quot;;
+
+test(&quot;点击计数器按钮增加数值&quot;, async () =&gt; {
+  render(&lt;Counter /&gt;);
+
+  const button = screen.getByRole(&quot;button&quot;, { name: /increment/i });
+  await userEvent.click(button);
+
+  expect(screen.getByText(&quot;1&quot;)).toBeInTheDocument();
+});
+
+// 异步组件测试
+test(&quot;加载用户数据&quot;, async () =&gt; {
+  render(&lt;UserProfile userId={1} /&gt;);
+
+  expect(screen.getByText(/loading/i)).toBeInTheDocument();
+
+  // 等待异步完成
+  expect(await screen.findByText(&quot;Alice&quot;)).toBeInTheDocument();
+});
+</code></pre>
+
+<h2>面试高频题</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>核心回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Suspense 做了什么？</strong></td>
+<td>声明式 loading 边界，统一代码分割和数据加载的等待状态</td>
+</tr>
+<tr>
+<td><strong>useTransition vs useDeferredValue</strong></td>
+<td>useTransition 标记过渡更新优先级；useDeferredValue 延迟某个值</td>
+</tr>
+<tr>
+<td><strong>React.memo 什么时候没用？</strong></td>
+<td>props 每次都新建对象/函数时（配合 useCallback/useMemo）</td>
+</tr>
+<tr>
+<td><strong>Redux Toolkit 比 Redux 好在哪？</strong></td>
+<td>内置 immer（直接修改 state）、createSlice 减少样板、createAsyncThunk</td>
+</tr>
+<tr>
+<td><strong>Zustand vs Redux</strong></td>
+<td>Zustand 轻量+零样板适合中小项目，Redux Toolkit 中间件+规范适合大型团队</td>
+</tr>
+<tr>
+<td><strong>Next.js App Router vs Pages Router</strong></td>
+<td>App Router 服务端组件默认、layout 嵌套、streaming、更现代的 API</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2><div class="section-title">附录：速查与对照</div>
+<h1>Docker 速查表</h1>
+<h2>容器生命周期</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker run -d -p 8080:80 nginx</code></td>
+<td>后台运行并端口映射</td>
+</tr>
+<tr>
+<td><code>docker run --rm -it ubuntu bash</code></td>
+<td>交互式运行并自动清理</td>
+</tr>
+<tr>
+<td><code>docker ps -a</code></td>
+<td>列出所有容器</td>
+</tr>
+<tr>
+<td><code>docker stop &lt;id&gt;</code></td>
+<td>停止容器</td>
+</tr>
+<tr>
+<td><code>docker rm &lt;id&gt;</code></td>
+<td>删除容器</td>
+</tr>
+<tr>
+<td><code>docker rm $(docker ps -aq)</code></td>
+<td>删除所有容器</td>
+</tr>
+</tbody>
+</table>
+<h2>镜像管理</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker build -t name:tag .</code></td>
+<td>构建镜像</td>
+</tr>
+<tr>
+<td><code>docker images</code></td>
+<td>列出镜像</td>
+</tr>
+<tr>
+<td><code>docker rmi &lt;id&gt;</code></td>
+<td>删除镜像</td>
+</tr>
+<tr>
+<td><code>docker tag src dest:v</code></td>
+<td>打标签</td>
+</tr>
+<tr>
+<td><code>docker push repo/img:v</code></td>
+<td>推送</td>
+</tr>
+<tr>
+<td><code>docker pull repo/img:v</code></td>
+<td>拉取</td>
+</tr>
+</tbody>
+</table>
+<h2>排障</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker logs -f &lt;id&gt;</code></td>
+<td>跟踪日志</td>
+</tr>
+<tr>
+<td><code>docker exec -it &lt;id&gt; bash</code></td>
+<td>进入容器</td>
+</tr>
+<tr>
+<td><code>docker inspect &lt;id&gt;</code></td>
+<td>查看全部元数据</td>
+</tr>
+<tr>
+<td><code>docker stats</code></td>
+<td>实时 CPU/内存</td>
+</tr>
+<tr>
+<td><code>docker system prune -a</code></td>
+<td>清理全部未使用资源</td>
+</tr>
+</tbody>
+</table>
+<h2>Dockerfile 指令</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FROM</code></td>
+<td>基础镜像</td>
+</tr>
+<tr>
+<td><code>RUN</code></td>
+<td>构建时执行命令</td>
+</tr>
+<tr>
+<td><code>COPY</code> / <code>ADD</code></td>
+<td>复制文件</td>
+</tr>
+<tr>
+<td><code>WORKDIR</code></td>
+<td>工作目录</td>
+</tr>
+<tr>
+<td><code>EXPOSE</code></td>
+<td>声明端口</td>
+</tr>
+<tr>
+<td><code>CMD</code> / <code>ENTRYPOINT</code></td>
+<td>启动命令</td>
+</tr>
+<tr>
+<td><code>ENV</code></td>
+<td>环境变量</td>
+</tr>
+</tbody>
+</table>
+<h2>docker-compose.yml 示例</h2>
+<pre class="codehilite"><code class="language-yaml">version: &quot;3.8&quot;
+services:
+  web:
+    build: .
+    ports:
+      - &quot;8080:8080&quot;
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: myapp
+</code></pre>
+<h1>kubectl 速查表</h1>
+<h2>资源查看</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl get pods -n &lt;ns&gt;</code></td>
+<td>查看 Pod</td>
+</tr>
+<tr>
+<td><code>kubectl get all -n &lt;ns&gt;</code></td>
+<td>查看全部资源</td>
+</tr>
+<tr>
+<td><code>kubectl get nodes</code></td>
+<td>查看节点</td>
+</tr>
+<tr>
+<td><code>kubectl get svc,deploy,cm,secret</code></td>
+<td>查看多种资源</td>
+</tr>
+<tr>
+<td><code>kubectl api-resources</code></td>
+<td>列出所有资源类型</td>
+</tr>
+</tbody>
+</table>
+<h2>调试</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl logs -f &lt;pod&gt;</code></td>
+<td>跟踪日志</td>
+</tr>
+<tr>
+<td><code>kubectl logs -l app=myapp</code></td>
+<td>根据标签查日志</td>
+</tr>
+<tr>
+<td><code>kubectl describe pod &lt;pod&gt;</code></td>
+<td>查看详情和事件</td>
+</tr>
+<tr>
+<td><code>kubectl exec -it &lt;pod&gt; -- sh</code></td>
+<td>进入容器</td>
+</tr>
+<tr>
+<td><code>kubectl port-forward &lt;pod&gt; 8080:80</code></td>
+<td>端口转发</td>
+</tr>
+<tr>
+<td><code>kubectl get events --sort-by=.metadata.creationTimestamp</code></td>
+<td>查看事件</td>
+</tr>
+</tbody>
+</table>
+<h2>操作</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kubectl apply -f file.yaml</code></td>
+<td>声明式创建/更新</td>
+</tr>
+<tr>
+<td><code>kubectl delete -f file.yaml</code></td>
+<td>删除资源</td>
+</tr>
+<tr>
+<td><code>kubectl scale deploy/myapp --replicas=5</code></td>
+<td>扩缩容</td>
+</tr>
+<tr>
+<td><code>kubectl rollout status deploy/myapp</code></td>
+<td>查看滚动更新状态</td>
+</tr>
+<tr>
+<td><code>kubectl rollout undo deploy/myapp</code></td>
+<td>回滚</td>
+</tr>
+</tbody>
+</table>
+<h2>上下文切换</h2>
+<pre class="codehilite"><code class="language-bash">kubectl config get-contexts
+kubectl config use-context &lt;name&gt;
+kubectl config set-context --namespace=prod
+</code></pre>
+<h1>DevOps 工具链全平台对照</h1>
+<blockquote>
+<p>DevOps 不只是 CI/CD，而是一整套覆盖"计划→编码→构建→测试→发布→部署→运营→监控"的生命周期工具链。
+下面按功能维度，列出每个环节在各大平台和自建方案中的对应关系。</p>
+</blockquote>
+<h2>一、完整 DevOps 生命周期</h2>
+<pre class="codehilite"><code>Plan ─→ Code ─→ Build ─→ Test ─→ Release ─→ Deploy ─→ Operate ─→ Monitor
+  ↑                                                                      │
+  └──────────────────────── Feedback ────────────────────────────────────┘
+</code></pre>
+
+<p>每个环节需要的组件如下表。</p>
+<h2>二、全平台工具链对照表</h2>
+<h3>1. 项目规划与协作 (Plan)</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看板/Backlog</td>
+<td>Boards</td>
+<td>(无原生, 对接 Jira)</td>
+<td>云效 Projects</td>
+<td>CODING 项目协同</td>
+<td>Jira, Redmine, OpenProject</td>
+</tr>
+<tr>
+<td>敏捷迭代</td>
+<td>Boards Sprint</td>
+<td>(无)</td>
+<td>云效迭代</td>
+<td>CODING 迭代</td>
+<td>Jira + Scrum/Kanban</td>
+</tr>
+<tr>
+<td>Wiki/文档</td>
+<td>Azure Wiki</td>
+<td>(无)</td>
+<td>云效文档</td>
+<td>CODING Wiki</td>
+<td>Confluence, GitLab Wiki, MkDocs</td>
+</tr>
+<tr>
+<td>代码审查</td>
+<td>Repos PR</td>
+<td>CodeCommit PR</td>
+<td>云效 Codeup</td>
+<td>CODING MR</td>
+<td>GitLab MR, Gerrit, Gitea</td>
+</tr>
+<tr>
+<td>测试用例管理</td>
+<td>Test Plans</td>
+<td>(无)</td>
+<td>(无原生)</td>
+<td>(无原生)</td>
+<td>TestRail, Xray, Zephyr</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 代码与版本管理 (Code)</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git 仓库</td>
+<td>Repos</td>
+<td>CodeCommit</td>
+<td>Codeup</td>
+<td>CODING 仓库</td>
+<td>GitLab, Gitea, GitHub (SaaS)</td>
+</tr>
+<tr>
+<td>Git LFS 支持</td>
+<td>Repos</td>
+<td>(无)</td>
+<td>Codeup 支持</td>
+<td>CODING 支持</td>
+<td>GitLab, GitHub, Gitea</td>
+</tr>
+<tr>
+<td>代码搜索</td>
+<td>Repos Code Search</td>
+<td>CodeGuru</td>
+<td>(无)</td>
+<td>(无)</td>
+<td>Sourcegraph, OpenGrok</td>
+</tr>
+<tr>
+<td>Web IDE</td>
+<td>(无原生)</td>
+<td>Cloud9</td>
+<td>云效 WebIDE</td>
+<td>CODING WebIDE</td>
+<td>GitLab Web IDE, VS Code Server</td>
+</tr>
+</tbody>
+</table>
+<h3>3. CI/CD 流水线 (Build / Test / Deploy)</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI/CD 引擎</td>
+<td>Pipelines</td>
+<td>CodePipeline + CodeBuild</td>
+<td>云效流水线</td>
+<td>CODING CI</td>
+<td>Jenkins, GitLab CI, Drone, Argo Workflows</td>
+</tr>
+<tr>
+<td>构建 Agent</td>
+<td>Microsoft 托管 / 自托管</td>
+<td>CodeBuild</td>
+<td>云效构建机</td>
+<td>CODING 构建节点</td>
+<td>Jenkins Agent, Buildkite</td>
+</tr>
+<tr>
+<td>发布审批</td>
+<td>Pipelines Approvals</td>
+<td>CodePipeline Approval</td>
+<td>云效人工卡点</td>
+<td>CODING 审批</td>
+<td>Jenkins + Plugin, GitLab Deploy Gate</td>
+</tr>
+<tr>
+<td>环境管理</td>
+<td>Pipelines Environments</td>
+<td>CodePipeline Stages</td>
+<td>云效环境</td>
+<td>CODING 环境</td>
+<td>Kubernetes Namespace + ArgoCD</td>
+</tr>
+</tbody>
+</table>
+<h3>4. 制品与镜像管理 (Package / Artifact)</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker 镜像仓库</td>
+<td>(用 ACR)</td>
+<td>ECR</td>
+<td>ACR</td>
+<td>TCR</td>
+<td>Harbor, Docker Registry</td>
+</tr>
+<tr>
+<td>Maven/NuGet/npm</td>
+<td>Artifacts</td>
+<td>CodeArtifact</td>
+<td>云效 Packages</td>
+<td>CODING 制品库</td>
+<td>Sonatype Nexus, JFrog Artifactory</td>
+</tr>
+<tr>
+<td>Helm Chart 仓库</td>
+<td>(用 ACR)</td>
+<td>ECR</td>
+<td>ACR</td>
+<td>TCR</td>
+<td>Harbor, ChartMuseum</td>
+</tr>
+<tr>
+<td>OCI 制品</td>
+<td>(用 ACR)</td>
+<td>ECR</td>
+<td>ACR</td>
+<td>TCR</td>
+<td>Harbor, Zot</td>
+</tr>
+</tbody>
+</table>
+<h3>5. 基础设施即代码 (IaC)</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IaC 模板语言</td>
+<td>ARM / Bicep</td>
+<td>CloudFormation / CDK</td>
+<td>ROS / Terraform</td>
+<td>TIC / Terraform</td>
+<td>Terraform, Pulumi, OpenTofu</td>
+</tr>
+<tr>
+<td>IaC 审批与部署</td>
+<td>Pipelines + ARM</td>
+<td>CFN StackSets</td>
+<td>ROS Stack</td>
+<td>TIC 审批</td>
+<td>Terraform Cloud, Atlantis</td>
+</tr>
+<tr>
+<td>配置管理</td>
+<td>(无原生)</td>
+<td>SSM + OpsWorks</td>
+<td>运维编排 OOS</td>
+<td>蓝鲸 CMDB</td>
+<td>Ansible, Puppet, SaltStack</td>
+</tr>
+<tr>
+<td>密钥管理</td>
+<td>Key Vault</td>
+<td>Secrets Manager</td>
+<td>KMS</td>
+<td>SSM 凭据</td>
+<td>HashiCorp Vault, SOPS</td>
+</tr>
+</tbody>
+</table>
+<h3>6. 容器与编排</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>托管 K8s</td>
+<td>AKS</td>
+<td>EKS</td>
+<td>ACK</td>
+<td>TKE</td>
+<td>kubeadm, Rancher, K3s</td>
+</tr>
+<tr>
+<td>Serverless</td>
+<td>Container Instances</td>
+<td>Fargate</td>
+<td>ECI</td>
+<td>EKS Serverless</td>
+<td>Knative, OpenWhisk</td>
+</tr>
+<tr>
+<td>应用打包</td>
+<td>(Helm / Kustomize)</td>
+<td>(Helm / CDK8s)</td>
+<td>Helm</td>
+<td>Helm</td>
+<td>Helm, Kustomize, Skaffold</td>
+</tr>
+<tr>
+<td>GitOps 部署</td>
+<td>(ArgoCD 集成)</td>
+<td>(Flux/Argo 集成)</td>
+<td>(ArgoCD 集成)</td>
+<td>(ArgoCD 集成)</td>
+<td>ArgoCD, Flux CD, Fleet</td>
+</tr>
+</tbody>
+</table>
+<h3>7. 可观测性与监控 (Monitor / Operate)</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指标监控</td>
+<td>Monitor</td>
+<td>CloudWatch</td>
+<td>云监控</td>
+<td>云监控</td>
+<td>Prometheus + Grafana</td>
+</tr>
+<tr>
+<td>日志管理</td>
+<td>Log Analytics</td>
+<td>CloudWatch Logs</td>
+<td>SLS</td>
+<td>CLS</td>
+<td>Loki, ELK (Elasticsearch + Kibana)</td>
+</tr>
+<tr>
+<td>APM / 链路追踪</td>
+<td>Application Insights</td>
+<td>X-Ray</td>
+<td>ARMS</td>
+<td>应用性能观测</td>
+<td>Jaeger, OpenTelemetry, SkyWalking</td>
+</tr>
+<tr>
+<td>告警通知</td>
+<td>Monitor Alerts</td>
+<td>CloudWatch Alarms</td>
+<td>云监控告警</td>
+<td>云监控告警</td>
+<td>AlertManager, Grafana Alerting</td>
+</tr>
+<tr>
+<td>仪表盘</td>
+<td>Dashboards</td>
+<td>CloudWatch Dashboard</td>
+<td>云监控大屏</td>
+<td>云监控 Dashboard</td>
+<td>Grafana, Kibana</td>
+</tr>
+</tbody>
+</table>
+<h3>8. 安全与合规 (Security)</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAST 代码扫描</td>
+<td>Defender + SonarCloud</td>
+<td>CodeGuru</td>
+<td>云效代码检测</td>
+<td>CODING 代码扫描</td>
+<td>SonarQube, Semgrep</td>
+</tr>
+<tr>
+<td>SCA 依赖扫描</td>
+<td>(Defender 集成)</td>
+<td>(第三方)</td>
+<td>云效依赖检测</td>
+<td>(第三方)</td>
+<td>Snyk, Trivy, OWASP Dependency-Check</td>
+</tr>
+<tr>
+<td>镜像安全扫描</td>
+<td>Defender for Container</td>
+<td>ECR Scan</td>
+<td>ACR 扫描</td>
+<td>TCR 安全扫描</td>
+<td>Trivy, Clair, Grype</td>
+</tr>
+<tr>
+<td>密钥检测</td>
+<td>(无原生)</td>
+<td>(无原生)</td>
+<td>(无原生)</td>
+<td>(无原生)</td>
+<td>GitLeaks, TruffleHog</td>
+</tr>
+<tr>
+<td>合规审计</td>
+<td>Policy + Azure Policy</td>
+<td>Config + GuardDuty</td>
+<td>ActionTrail</td>
+<td>云审计 + 合规</td>
+<td>Open Policy Agent (OPA), Kyverno</td>
+</tr>
+</tbody>
+</table>
+<h3>9. 流量与网关</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API 网关</td>
+<td>API Management</td>
+<td>API Gateway</td>
+<td>API 网关</td>
+<td>API 网关</td>
+<td>Kong, Traefik, Apache APISIX</td>
+</tr>
+<tr>
+<td>负载均衡</td>
+<td>Load Balancer</td>
+<td>ALB / NLB</td>
+<td>SLB</td>
+<td>CLB</td>
+<td>Nginx, HAProxy, Envoy</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>CDN</td>
+<td>CloudFront</td>
+<td>CDN</td>
+<td>CDN</td>
+<td>无（需自建边缘节点）</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Azure DNS</td>
+<td>Route53</td>
+<td>DNS</td>
+<td>DNSPod</td>
+<td>BIND, CoreDNS, Unbound</td>
+</tr>
+<tr>
+<td>服务网格</td>
+<td>(Istio 集成)</td>
+<td>App Mesh</td>
+<td>ASM</td>
+<td>TCM</td>
+<td>Istio, Linkerd, Consul Connect</td>
+</tr>
+</tbody>
+</table>
+<h3>10. 消息与事件驱动</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>消息队列</td>
+<td>Service Bus</td>
+<td>SQS / SNS</td>
+<td>RocketMQ</td>
+<td>CMQ</td>
+<td>RabbitMQ, Kafka, NATS</td>
+</tr>
+<tr>
+<td>事件总线</td>
+<td>Event Grid</td>
+<td>EventBridge</td>
+<td>事件总线</td>
+<td>事件总线</td>
+<td>Apache EventMesh</td>
+</tr>
+<tr>
+<td>工作流编排</td>
+<td>Logic Apps</td>
+<td>Step Functions</td>
+<td>Serverless Workflow</td>
+<td>SCF 工作流</td>
+<td>Temporal, Camunda</td>
+</tr>
+</tbody>
+</table>
+<h3>11. 数据与存储</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建 / 开源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对象存储</td>
+<td>Blob Storage</td>
+<td>S3</td>
+<td>OSS</td>
+<td>COS</td>
+<td>MinIO, Ceph</td>
+</tr>
+<tr>
+<td>关系数据库</td>
+<td>SQL Database</td>
+<td>RDS</td>
+<td>RDS</td>
+<td>CDB</td>
+<td>PostgreSQL, MySQL, MariaDB</td>
+</tr>
+<tr>
+<td>NoSQL</td>
+<td>Cosmos DB</td>
+<td>DynamoDB</td>
+<td>TableStore</td>
+<td>Tendis</td>
+<td>MongoDB, Redis, Cassandra</td>
+</tr>
+<tr>
+<td>缓存</td>
+<td>Redis Cache</td>
+<td>ElastiCache</td>
+<td>Redis</td>
+<td>CRedis</td>
+<td>Redis, Memcached</td>
+</tr>
+</tbody>
+</table>
+<h2>三、自建方案典型架构图</h2>
+<pre class="codehilite"><code>┌────────────────────────────────────────────────────────────┐
+│                        自建 DevOps                           │
+├────────────────────────────────────────────────────────────┤
+│  GitLab / Gitea ──→ Jenkins / Drone ──→ Harbor / Nexus     │
+│    (代码仓库)         (CI/CD引擎)         (制品仓库)       │
+│        │                  │                   │            │
+│        ↓                  ↓                   ↓            │
+│  SonarQube ←─── Trivy ←── K8s (kubeadm / K3s)              │
+│  (代码质量)    (安全扫描)   │    (容器编排)                │
+│                            ↓                                │
+│  ArgoCD ──→ Helm ──→ K8s Cluster                           │
+│  (GitOps)   (打包)    │                                     │
+│                        ↓                                    │
+│               Prometheus + Grafana                          │
+│               Loki + Tempo (监控/日志/链路)                  │
+│                        ↓                                    │
+│               AlertManager → 钉钉/Slack/邮件                │
+│                        ↓                                    │
+│                    Vault (密钥管理)                          │
+└────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h2>四、平台选择对比总结</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Azure DevOps</th>
+<th>AWS</th>
+<th>阿里云</th>
+<th>腾讯云</th>
+<th>自建</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生态完整度</td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+<td>★★★★☆</td>
+<td>★★★☆☆</td>
+<td>自由组合</td>
+</tr>
+<tr>
+<td>上手难度</td>
+<td>★★☆☆☆</td>
+<td>★★★☆☆</td>
+<td>★★★☆☆</td>
+<td>★★★☆☆</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>国内访问速度</td>
+<td>★★★☆☆ (世纪互联)</td>
+<td>★☆☆☆☆</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>取决于服务器</td>
+</tr>
+<tr>
+<td>定制灵活性</td>
+<td>★★★☆☆</td>
+<td>★★★★☆</td>
+<td>★★★☆☆</td>
+<td>★★★☆☆</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>运维成本</td>
+<td>低</td>
+<td>低-中</td>
+<td>低-中</td>
+<td>低-中</td>
+<td>高</td>
+</tr>
+<tr>
+<td>社区生态</td>
+<td>中等</td>
+<td>丰富</td>
+<td>中等</td>
+<td>中等</td>
+<td>最丰富</td>
+</tr>
+</tbody>
+</table>
+<h2>五、补充建议：容易忽略的组件</h2>
+<p>以下环节在实际 DevOps 落地中经常被忽略，但对工程效能有显著提升：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>说明</th>
+<th>推荐工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Feature Flag</strong></td>
+<td>功能开关，灰度发布、渐进式上线</td>
+<td>LaunchDarkly, Flagsmith, Unleash</td>
+</tr>
+<tr>
+<td><strong>Chaos Engineering</strong></td>
+<td>混沌工程，主动注入故障测试韧性</td>
+<td>Chaos Mesh, Litmus, Gremlin</td>
+</tr>
+<tr>
+<td><strong>Database CI/CD</strong></td>
+<td>数据库变更的版本管理与自动化迁移</td>
+<td>Flyway, Liquibase, Bytebase</td>
+</tr>
+<tr>
+<td><strong>ChatOps</strong></td>
+<td>通过聊天机器人触发和查看流水线</td>
+<td>Hubot, Errbot, Mattermost + Webhook</td>
+</tr>
+<tr>
+<td><strong>Backstage / 开发者门户</strong></td>
+<td>统一开发者体验，服务目录</td>
+<td>Backstage (Spotify), Port, Cortex</td>
+</tr>
+<tr>
+<td><strong>费用治理</strong></td>
+<td>云成本监控和优化</td>
+<td>Infracost, CloudHealth, Kubecost</td>
+</tr>
+<tr>
+<td><strong>SRE 指标体系</strong></td>
+<td>SLI / SLO / SLA 定义与跟踪</td>
+<td>OpenSLO, Nobl9, Sloth</td>
+</tr>
+<tr>
+<td><strong>负载测试</strong></td>
+<td>压测和性能基线</td>
+<td>k6, Locust, JMeter</td>
+</tr>
+</tbody>
+</table>
+<h2>笔记</h2>
+<p>（在此记录学到的经验和实际选型决策）</p>
+</body>
+</html>
